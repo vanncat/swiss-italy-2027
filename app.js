@@ -12,6 +12,8 @@
     selectedCity: 'grindelwald',
     hotelFilter: 'all',
     hotelCityFilter: 'all',
+    hotelKindFilter: 'all',
+    hotelPriceSort: 'default',
     favHotels: {},
     checkedTasks: {},
     customTasks: [],
@@ -370,12 +372,86 @@
     if (badge) badge.textContent = String(count);
   }
 
+  function renderHotelCard(h) {
+    const isFav = !!state.favHotels[h.id];
+    const isUpgrade = h.kind === 'upgrade' || h.tier.includes('升級') || h.tier.includes('浪漫') || h.tier.includes('質感');
+    const isAirbnb = h.kind === 'airbnb';
+    const isVerifiedHotel = h.kind === 'hotel';
+    const tierClass = isAirbnb ? 'tag-train' : (isVerifiedHotel ? 'tag-food' : (isUpgrade ? 'tag-warn' : 'tag-food'));
+
+    return `
+      <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div style="min-width:0;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:5px;">
+                <span class="tag ${tierClass}">${escHtml(h.tier)}</span>
+                ${h.tag ? `<span class="badge" style="color:var(--primary)">${escHtml(h.tag)}</span>` : ''}
+              </div>
+              <div style="font-size:14.5px;font-weight:750;line-height:1.35;">${escHtml(h.name)}</div>
+            </div>
+            <button class="btn ${isFav ? 'btn-primary' : ''}" type="button" data-fav-hotel="${h.id}" style="padding:5px 9px;flex-shrink:0;">
+              ${isFav ? '★ 已收藏' : '☆ 收藏'}
+            </button>
+          </div>
+
+          ${h.priceText ? `
+            <div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;">
+              <div>
+                <span style="font-size:16px;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums;">${escHtml(h.priceText)}</span>
+                <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">/ 3晚連稅費</span>
+                ${h.priceSub ? `<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escHtml(h.priceSub)}</div>` : ''}
+              </div>
+              ${h.rating ? `<span style="font-size:12px;font-weight:700;color:var(--text);">${escHtml(h.rating)}</span>` : ''}
+            </div>
+          ` : ''}
+
+          ${(h.breakfast || h.cancel) ? `
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+              ${h.breakfast ? `<span class="tag ${h.breakfast.includes('不包') ? '' : 'tag-food'}">${escHtml(h.breakfast)}</span>` : ''}
+              ${h.cancel ? `<span class="tag ${h.cancel.includes('免費取消') ? 'tag-warn' : ''}">${escHtml(h.cancel)}</span>` : ''}
+            </div>
+          ` : ''}
+
+          <p class="section-sub" style="margin-top:8px;line-height:1.55;">${escHtml(h.desc)}</p>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          ${h.directUrl ? `
+            <a class="btn btn-primary" style="text-decoration:none;" href="${h.directUrl}" target="_blank" rel="noopener noreferrer">
+              ${escHtml(h.directLabel || '直接查看')} ↗
+            </a>
+          ` : `
+            <a class="map-link" href="${bookingSearchUrl(h.map)}" target="_blank" rel="noopener noreferrer">
+              查房價 ↗
+            </a>
+          `}
+          <a class="map-link" href="${mapsUrl(h.map)}" target="_blank" rel="noopener noreferrer">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            地圖
+          </a>
+        </div>
+      </div>
+    `;
+  }
+
   function renderHotelsTab() {
     updateFavHotelCount();
     ['all', 'CH', 'IT', 'fav'].forEach((f) => {
       const btn = document.getElementById('hotel-filter-' + f);
       if (btn) btn.classList.toggle('btn-primary', state.hotelFilter === f);
     });
+    ['all', 'airbnb', 'hotel'].forEach((k) => {
+      const btn = document.getElementById('hotel-kind-' + k);
+      if (btn) btn.classList.toggle('btn-primary', state.hotelKindFilter === k);
+    });
+
+    const sortBtn = document.getElementById('hotel-sort-btn');
+    if (sortBtn) {
+      const sortLabels = { default: '價錢：預設', asc: '價錢：平 → 貴 ↑', desc: '價錢：貴 → 平 ↓' };
+      sortBtn.textContent = sortLabels[state.hotelPriceSort] || '價錢：預設';
+      sortBtn.classList.toggle('btn-primary', state.hotelPriceSort !== 'default');
+    }
 
     // City quick pills
     const pills = document.getElementById('hotel-city-pills');
@@ -383,11 +459,14 @@
       <button class="day-chip ${state.hotelCityFilter === 'all' ? 'is-active' : ''}" type="button" data-hotel-city="all">
         <div class="day-chip-top">全部城市</div>
       </button>
-      ${DATA.hotelsByCity.map((c) => `
-        <button class="day-chip ${state.hotelCityFilter === c.cityId ? 'is-active' : ''}" type="button" data-hotel-city="${c.cityId}">
-          <div class="day-chip-top">${c.country === 'CH' ? '🇨🇭' : '🇮🇹'} ${escHtml(c.cityName.split(' ')[0])}</div>
-        </button>
-      `).join('')}
+      ${DATA.hotelsByCity.map((c) => {
+        const hasPrices = c.hotels.some((h) => typeof h.priceNum === 'number');
+        return `
+          <button class="day-chip ${state.hotelCityFilter === c.cityId ? 'is-active' : ''}" type="button" data-hotel-city="${c.cityId}">
+            <div class="day-chip-top">${c.country === 'CH' ? '🇨🇭' : '🇮🇹'} ${escHtml(c.cityName.split(' ')[0])}${hasPrices ? ' ✓' : ''}</div>
+          </button>
+        `;
+      }).join('')}
     `;
 
     const groups = DATA.hotelsByCity.filter((g) => {
@@ -395,68 +474,73 @@
       if (state.hotelFilter === 'CH' || state.hotelFilter === 'IT') return g.country === state.hotelFilter;
       return true;
     }).map((g) => {
-      const hotels = state.hotelFilter === 'fav'
-        ? g.hotels.filter((h) => state.favHotels[h.id])
-        : g.hotels;
+      let hotels = g.hotels.slice();
+      if (state.hotelFilter === 'fav') {
+        hotels = hotels.filter((h) => state.favHotels[h.id]);
+      }
+      if (state.hotelKindFilter !== 'all') {
+        hotels = hotels.filter((h) => h.kind === state.hotelKindFilter);
+      }
+      if (state.hotelPriceSort !== 'default') {
+        hotels.sort((a, b) => {
+          const pa = typeof a.priceNum === 'number' ? a.priceNum : (state.hotelPriceSort === 'asc' ? 999999 : -1);
+          const pb = typeof b.priceNum === 'number' ? b.priceNum : (state.hotelPriceSort === 'asc' ? 999999 : -1);
+          return state.hotelPriceSort === 'asc' ? pa - pb : pb - pa;
+        });
+      }
       return { ...g, hotels };
     }).filter((g) => g.hotels.length > 0);
 
     const container = document.getElementById('hotels-list');
     if (!groups.length) {
-      container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);padding:32px;">未有收藏心水酒店。點一下酒店右上角嘅「☆ 收藏」就可以加入心水清單！</div>`;
+      const msg = state.hotelFilter === 'fav'
+        ? '未有收藏心水住宿。點一下住宿右上角嘅「☆ 收藏」就可以加入心水清單！'
+        : '呢個篩選條件下未有符合嘅實查住宿（目前已實查格林德瓦 6 間 Airbnb ＋ 4 間酒店）。';
+      container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);padding:32px;">${msg}</div>`;
       return;
     }
 
-    container.innerHTML = groups.map((g) => `
-      <article class="card" style="display:flex;flex-direction:column;gap:12px;">
-        <div class="section-head section-head-row" style="margin-bottom:0;">
-          <div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-              <h3 class="section-title">${g.country === 'CH' ? '🇨🇭' : '🇮🇹'} ${escHtml(g.cityName)}</h3>
-              <span class="badge">${escHtml(g.nights)}</span>
-            </div>
-          </div>
-          <span class="badge" style="color:${g.urgency.includes('🔥') ? 'var(--danger)' : 'var(--text-muted)'}">${escHtml(g.urgency)}</span>
-        </div>
+    container.innerHTML = groups.map((g) => {
+      const priced = g.hotels.filter((h) => typeof h.priceNum === 'number');
+      const unpriced = g.hotels.filter((h) => typeof h.priceNum !== 'number');
+      const splitUpgrade = priced.length > 0 && unpriced.length > 0;
 
-        <div class="alert-banner">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <span><strong>選區貼士：</strong>${escHtml(g.areaTip)}</span>
-        </div>
-
-        <div class="grid-2">
-          ${g.hotels.map((h) => {
-            const isFav = !!state.favHotels[h.id];
-            const isUpgrade = h.tier.includes('升級') || h.tier.includes('浪漫') || h.tier.includes('質感');
-            return `
-              <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
-                <div>
-                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-                    <div>
-                      <span class="tag ${isUpgrade ? 'tag-train' : 'tag-food'}" style="display:inline-block;margin-bottom:6px;">${escHtml(h.tier)}</span>
-                      <div style="font-size:14.5px;font-weight:750;">${escHtml(h.name)}</div>
-                    </div>
-                    <button class="btn ${isFav ? 'btn-primary' : ''}" type="button" data-fav-hotel="${h.id}" style="padding:5px 9px;">
-                      ${isFav ? '★ 已收藏' : '☆ 收藏'}
-                    </button>
-                  </div>
-                  <p class="section-sub" style="margin-top:6px;line-height:1.55;">${escHtml(h.desc)}</p>
-                </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <a class="map-link" href="${mapsUrl(h.map)}" target="_blank" rel="noopener noreferrer">
-                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    Google 地圖
-                  </a>
-                  <a class="map-link" href="${bookingSearchUrl(h.map)}" target="_blank" rel="noopener noreferrer">
-                    查房價 ↗
-                  </a>
-                </div>
+      return `
+        <article class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="section-head section-head-row" style="margin-bottom:0;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <h3 class="section-title">${g.country === 'CH' ? '🇨🇭' : '🇮🇹'} ${escHtml(g.cityName)}</h3>
+                <span class="badge">${escHtml(g.nights)}</span>
+                ${g.budgetLabel ? `<span class="badge badge-primary">${escHtml(g.budgetLabel)}</span>` : ''}
               </div>
-            `;
-          }).join('')}
-        </div>
-      </article>
-    `).join('');
+            </div>
+            <span class="badge" style="color:${g.urgency.includes('🔥') ? 'var(--danger)' : 'var(--text-muted)'}">${escHtml(g.urgency)}</span>
+          </div>
+
+          <div class="alert-banner">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span><strong>選區貼士：</strong>${escHtml(g.areaTip)}${g.extraTip ? '<br/><strong>' + escHtml(g.extraTip) + '</strong>' : ''}</span>
+          </div>
+
+          ${splitUpgrade ? `
+            <div class="grid-2">
+              ${priced.map(renderHotelCard).join('')}
+            </div>
+            <details style="margin-top:4px;">
+              <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--text-muted);padding:6px 0;">展開高預算蜜月升級參考（${unpriced.length} 間）</summary>
+              <div class="grid-2" style="margin-top:10px;">
+                ${unpriced.map(renderHotelCard).join('')}
+              </div>
+            </details>
+          ` : `
+            <div class="grid-2">
+              ${g.hotels.map(renderHotelCard).join('')}
+            </div>
+          `}
+        </article>
+      `;
+    }).join('');
   }
 
   // ==================== CURRENCY ====================
@@ -668,6 +752,19 @@
         renderHotelsTab();
         return;
       }
+      const kindBtn = e.target.closest('[data-hotel-kind]');
+      if (kindBtn) {
+        state.hotelKindFilter = kindBtn.dataset.hotelKind;
+        renderHotelsTab();
+        return;
+      }
+      if (e.target.closest('#hotel-sort-btn')) {
+        const order = ['default', 'asc', 'desc'];
+        const nextIdx = (order.indexOf(state.hotelPriceSort) + 1) % order.length;
+        state.hotelPriceSort = order[nextIdx];
+        renderHotelsTab();
+        return;
+      }
       const cityBtn = e.target.closest('[data-hotel-city]');
       if (cityBtn) {
         state.hotelCityFilter = cityBtn.dataset.hotelCity;
@@ -681,7 +778,7 @@
         state.favHotels[id] = !state.favHotels[id];
         saveState();
         renderHotelsTab();
-        showToast(state.favHotels[id] ? '已加入心水酒店' : '已取消收藏');
+        showToast(state.favHotels[id] ? '已加入心水住宿' : '已取消收藏');
       }
     });
 

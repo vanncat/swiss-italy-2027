@@ -189,8 +189,8 @@
         <div class="card controls-bar">
           <div class="controls-top">
             <div>
-              <h2 class="section-title">7 城火車友善選區貼士與精選酒店清單</h2>
-              <p class="section-sub">2026/12/13 更新 · 點擊星號可收藏心水酒店（僅存本機）</p>
+              <h2 class="section-title">7 城住宿候選與選區避坑清單</h2>
+              <p class="section-sub">已加入格林德瓦頭 3 晚實查價（6 Airbnb ＋ 4 酒店）· 撳星號可收藏心水對比</p>
             </div>
             <div class="filter-group">
               <button id="hotel-filter-all" class="btn" type="button" data-hotel-filter="all">全部 7 城</button>
@@ -199,7 +199,15 @@
               <button id="hotel-filter-fav" class="btn" type="button" data-hotel-filter="fav">★ 只睇心水</button>
             </div>
           </div>
-          <div id="hotel-city-pills" class="day-strip"></div>
+          <div class="controls-top" style="padding-top:4px;">
+            <div id="hotel-city-pills" class="day-strip" style="flex:1;"></div>
+            <div class="filter-group" style="flex-shrink:0;">
+              <button id="hotel-kind-all" class="btn" type="button" data-hotel-kind="all">全部類型</button>
+              <button id="hotel-kind-airbnb" class="btn" type="button" data-hotel-kind="airbnb">🏡 Airbnb</button>
+              <button id="hotel-kind-hotel" class="btn" type="button" data-hotel-kind="hotel">🏨 實查酒店</button>
+              <button id="hotel-sort-btn" class="btn" type="button">價錢：預設</button>
+            </div>
+          </div>
         </div>
 
         <div id="hotels-list" class="panel"></div>

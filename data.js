@@ -2,11 +2,11 @@
 // 日後修改行程、加餐廳或加酒店資料，直接編輯呢個檔案就得！
 
 window.TRIP_DATA = {
-  lastUpdated: '2026.12.13',
+  lastUpdated: '2026.12.13 · 格林德瓦實查',
   tripStartISO: '2027-03-25T00:45:00+08:00',
 
   stays: [
-    { id: 'grindelwald', name: '格林德瓦', en: 'Grindelwald', country: 'CH', nights: 3, dates: '3/25 – 3/28', startDay: 1, x: 155, y: 118, highlight: '少女峰、First 懸崖步道、勞特布龍嫩、黃金列車段', tip: '揀火車站周邊（Dorfstrasse 主街）最方便去 Coop、食飯同搭 First 纜車；務必揀「South / Eiger View」' },
+    { id: 'grindelwald', name: '格林德瓦', en: 'Grindelwald', country: 'CH', nights: 3, dates: '3/25 – 3/28', startDay: 1, x: 155, y: 118, highlight: '少女峰、First 懸崖步道、勞特布龍嫩、黃金列車段', tip: '揀火車站周邊（Dorfstrasse 主街）最方便去 Coop 同搭 First 纜車，或揀 Terminal 隔離直上少女峰；務必揀「South / Eiger View」' },
     { id: 'zermatt', name: '策馬特', en: 'Zermatt', country: 'CH', nights: 3, dates: '3/28 – 3/31', startDay: 4, x: 245, y: 148, highlight: '馬特洪峰、Gornergrat、冰川天堂、無車雪山小鎮', tip: '無車小鎮，大部分酒店提供免費電動車車站接送（提早 email 預約）；想喺房睇日照金山必揀 Matterhorn View' },
     { id: 'chur', name: '庫爾', en: 'Chur', country: 'CH', nights: 1, dates: '3/31 – 4/01', startDay: 7, x: 355, y: 110, highlight: '冰河列車＋伯連納列車最佳接駁點、瑞士最古老古城', tip: '配合第二朝 08:17 伯連納早車，住火車站步行 10 分鐘內最輕鬆' },
     { id: 'milan', name: '米蘭', en: 'Milan', country: 'IT', nights: 1, dates: '4/01 – 4/02', startDay: 8, x: 445, y: 135, highlight: '伯連納線入意大利中轉站、米蘭大教堂、迴廊', tip: '短留 1–2 晚住 Milano Centrale 西面／南面光猛區最慳搬喼時間，地鐵 4 站到大教堂' },
@@ -20,14 +20,93 @@ window.TRIP_DATA = {
       cityId: 'grindelwald',
       cityName: '格林德瓦 Grindelwald',
       country: 'CH',
-      nights: '3 晚（3/25 – 3/28）',
-      urgency: '🔥 撞正復活節，即刻訂免費取消房',
-      areaTip: '揀 Grindelwald 火車站周邊（Dorfstrasse 主街）最方便去 Coop、食飯同搭 First 纜車；訂房務必確認寫明「South / Eiger View（望艾格峰）」。',
+      nights: '3 晚（3/25 四 – 3/28 日）',
+      budgetLabel: '預算約 HKD 6,000–7,000 · 12/13 實查有房',
+      urgency: '🔥 頭 3 晚優先揀 · 撞正復活節',
+      areaTip: '揀 Grindelwald 火車站周邊（Dorfstrasse 主街）最方便去 Coop、食飯同搭 First 纜車；或揀 Grindelwald Terminal 隔離方便搭艾格快線上少女峰。訂房務必確認寫明「South / Eiger View（望艾格峰）」。',
+      extraTip: '揀樓小提示：3/26 係 Good Friday，如揀 Airbnb 記得 3/25（四）中午到埗先去 Coop 買定 3/26 食材！酒店總價已計埋當地旅遊稅約 HKD 284。',
       hotels: [
-        { id: 'h-sunstar', name: 'Sunstar Hotel Grindelwald', tier: '實用／高性價比', desc: 'First 纜車站對面，記得揀向南露台房望艾格峰', map: 'Sunstar Hotel Grindelwald' },
-        { id: 'h-spinne', name: 'Hotel Spinne', tier: '實用／高性價比', desc: '車站行 5 分鐘，露天溫水無邊際池直望雪山', map: 'Hotel Spinne Grindelwald' },
-        { id: 'h-belvedere', name: 'Belvedere Swiss Quality Hotel', tier: '蜜月靚景升級', desc: '露天鹽水按摩池直望艾格峰、提供免費車站接送', map: 'Belvedere Swiss Quality Hotel Grindelwald' },
-        { id: 'h-glacier', name: 'Boutique Hotel Glacier', tier: '蜜月靚景升級', desc: '設計感強、餐廳口碑極出色', map: 'Boutique Hotel Glacier Grindelwald' }
+        // 🏡 Airbnb 整間公寓（6 間實查）
+        {
+          id: 'ab-jungfrau', kind: 'airbnb', name: 'JUNGFRAU 市中心公寓', tag: '性價比之王', tier: '🏡 Airbnb 公寓',
+          priceNum: 4767, priceText: 'HKD 4,767', rating: '4.94★ (315)', cancel: '2027/02/23 前免費取消',
+          desc: '市中心近火車站／纜車／餐廳、有廚房、可寄放行李、超讚房東（連服務費＋清潔費）',
+          directUrl: 'https://www.airbnb.com.hk/rooms/28321480?adults=2&check_in=2027-03-25&check_out=2027-03-28&currency=HKD',
+          directLabel: '查看 Airbnb', map: 'Grindelwald Station Switzerland'
+        },
+        {
+          id: 'ab-quiet-eiger', kind: 'airbnb', name: '寧靜艾格峰單間公寓', tag: '5.0★ 滿分', tier: '🏡 Airbnb 公寓',
+          priceNum: 5439, priceText: 'HKD 5,439', rating: '5.0★', cancel: '2027/03/20 前免費取消',
+          desc: '望艾格峰景、環境清幽、一房一廳（連服務費＋清潔費，取消期限好鬆）',
+          directUrl: 'https://www.airbnb.com.hk/rooms/1658626307482012621?adults=2&check_in=2027-03-25&check_out=2027-03-28&currency=HKD',
+          directLabel: '查看 Airbnb', map: 'Grindelwald Switzerland'
+        },
+        {
+          id: 'ab-neuenhaus', kind: 'airbnb', name: 'Chalet Neuenhaus「城市」公寓', tag: '最實用', tier: '🏡 Airbnb 公寓',
+          priceNum: 6583, priceText: 'HKD 6,583', rating: '4.97★ (308)', cancel: '2027/02/23 前免費取消',
+          desc: '前 10% 旅客最愛、近 Coop 超市及餐廳、有廚房＋洗衣機及乾衣機',
+          directUrl: 'https://www.airbnb.com.hk/rooms/53092267?adults=2&check_in=2027-03-25&check_out=2027-03-28&currency=HKD',
+          directLabel: '查看 Airbnb', map: 'Coop Supermarkt Grindelwald'
+        },
+        {
+          id: 'ab-penthouse', kind: 'airbnb', name: '頂樓景觀公寓', tag: '景觀控首選', tier: '🏡 Airbnb 公寓',
+          priceNum: 7037, priceText: 'HKD 7,037', rating: '4.92★ (126)', cancel: '2027/02/23 前免費取消',
+          desc: '一房一廳、私人露台直望艾格峰北壁、有廚房、超讚房東',
+          directUrl: 'https://www.airbnb.com.hk/rooms/781073833041943820?adults=2&check_in=2027-03-25&check_out=2027-03-28&currency=HKD',
+          directLabel: '查看 Airbnb', map: 'Grindelwald Switzerland'
+        },
+        {
+          id: 'ab-eigerview1', kind: 'airbnb', name: 'Eiger View 1', tag: '可寄放行李', tier: '🏡 Airbnb 公寓',
+          priceNum: 7222, priceText: 'HKD 7,222', rating: '4.97★ (34)', cancel: '2027/03/11 前免費取消',
+          desc: '艾格峰景觀、位置方便、可寄放行李、超讚房東',
+          directUrl: 'https://www.airbnb.com.hk/rooms/1687548892131886590?adults=2&check_in=2027-03-25&check_out=2027-03-28&currency=HKD',
+          directLabel: '查看 Airbnb', map: 'Grindelwald Switzerland'
+        },
+        {
+          id: 'ab-edelweiss', kind: 'airbnb', name: 'Edelweiss 小屋 2 人公寓', tag: '超平備選', tier: '🏡 Airbnb 公寓',
+          priceNum: 4059, priceText: 'HKD 4,059', rating: '4.96★ (201)', cancel: '訂房前確認條款',
+          desc: '整間一房公寓、高口碑平價選擇（3 晚連費最低價）',
+          directUrl: 'https://www.airbnb.com.hk/rooms/2370171?adults=2&check_in=2027-03-25&check_out=2027-03-28&currency=HKD',
+          directLabel: '查看 Airbnb', map: 'Grindelwald Switzerland'
+        },
+        // 🏨 實查酒店（4 間）
+        {
+          id: 'ht-tschuggen', kind: 'hotel', name: 'Hotel Tschuggen (2★)', tag: '最抵艾格峰景', tier: '🏨 實查酒店',
+          priceNum: 5793, priceText: 'HKD 5,793', priceSub: '艾格峰景（普通房 HKD 5,102）', rating: '4.6/5 (688)',
+          breakfast: '包自助早餐', cancel: '2027/03/11 前免費取消',
+          desc: 'Dorfstrasse 主街、行 350m 到火車站及 First 纜車、送小鎮泳池／溜冰場入場',
+          directUrl: 'https://jungfrauregion.swisshotels.com/en/hotels/bernese-oberland/grindelwald/hotel-tschuggen?currency=CHF',
+          directLabel: '瑞士旅遊局官網', map: 'Hotel Tschuggen Grindelwald'
+        },
+        {
+          id: 'ht-eigerlodge', kind: 'hotel', name: 'Eiger Lodge Chic (2★ Sup)', tag: '上少女峰最爽', tier: '🏨 實查酒店',
+          priceNum: 6156, priceText: 'HKD 6,156', priceSub: 'CHF 677.20 全包（露台房加約 HKD 550）', rating: '2★ Superior',
+          breakfast: '包早餐', cancel: '2027/03/21 前免費取消',
+          desc: '正喺 Grindelwald Terminal 艾格快線纜車站隔離、設計新淨',
+          directUrl: 'https://www.eigerlodge.ch/en/',
+          directLabel: 'Eiger Lodge 官網', map: 'Eiger Lodge Grindelwald'
+        },
+        {
+          id: 'ht-bernerhof', kind: 'hotel', name: 'Hotel Bernerhof (3★)', tag: '老牌主街三星', tier: '🏨 實查酒店',
+          priceNum: 7157, priceText: 'HKD 7,157', priceSub: '免費取消（不可退改艾格小景 HKD 6,572）', rating: '4.5/5 (1,005)',
+          breakfast: '包自助早餐', cancel: '2027/03/11 前免費取消',
+          desc: '老牌主街三星酒店、行幾分鐘到火車站，口碑穩定',
+          directUrl: 'https://jungfrauregion.swisshotels.com/en/hotels/bernese-oberland/grindelwald/hotel-bernerhof?currency=CHF',
+          directLabel: '瑞士旅遊局官網', map: 'Hotel Bernerhof Grindelwald'
+        },
+        {
+          id: 'ht-cabana', kind: 'hotel', name: 'Hotel Cabana (3★)', tag: '取消最寬鬆', tier: '🏨 實查酒店',
+          priceNum: 7033, priceText: 'HKD 7,033', rating: '4.7/5 (462)',
+          breakfast: '不包早餐', cancel: '入住當日前免費取消',
+          desc: '行 400m 到火車站、取消條款極寬鬆',
+          directUrl: 'https://jungfrauregion.swisshotels.com/en/hotels/bernese-oberland/grindelwald/hotel-cabana?currency=CHF',
+          directLabel: '瑞士旅遊局官網', map: 'Hotel Cabana Grindelwald'
+        },
+        // ✨ 高預算蜜月升級參考（4 間）
+        { id: 'h-sunstar', kind: 'upgrade', name: 'Sunstar Hotel Grindelwald', tier: '✨ 高預算升級參考', desc: 'First 纜車站對面，記得揀向南露台房望艾格峰', map: 'Sunstar Hotel Grindelwald' },
+        { id: 'h-spinne', kind: 'upgrade', name: 'Hotel Spinne', tier: '✨ 高預算升級參考', desc: '車站行 5 分鐘，露天溫水無邊際池直望雪山', map: 'Hotel Spinne Grindelwald' },
+        { id: 'h-belvedere', kind: 'upgrade', name: 'Belvedere Swiss Quality Hotel', tier: '✨ 高預算升級參考', desc: '露天鹽水按摩池直望艾格峰、提供免費車站接送', map: 'Belvedere Swiss Quality Hotel Grindelwald' },
+        { id: 'h-glacier', kind: 'upgrade', name: 'Boutique Hotel Glacier', tier: '✨ 高預算升級參考', desc: '設計感強、餐廳口碑極出色', map: 'Boutique Hotel Glacier Grindelwald' }
       ]
     },
     {
