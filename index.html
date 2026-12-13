@@ -22,7 +22,7 @@
       <div class="hero-top">
         <div>
           <div class="hero-meta">
-            <span class="badge">行程初稿 v1</span>
+            <span id="updated-badge" class="badge">2026.12.13 更新</span>
             <span>2027.03.25（四）— 04.10（六）</span>
             <span>·</span>
             <span>17 日 16 晚 · 二人鐵道行</span>
@@ -91,21 +91,26 @@
       </button>
       <button id="tab-route" class="tab-btn" role="tab" type="button" data-tab="route">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-        路線與住宿
+        路線與微調
+      </button>
+      <button id="tab-hotels" class="tab-btn" role="tab" type="button" data-tab="hotels">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7v11m0-4h18m0 4v-8a2 2 0 0 0-2-2H5"/><circle cx="7" cy="10" r="1.5"/></svg>
+        <span>精選酒店</span>
+        <span id="fav-hotel-badge" class="tab-count">0</span>
       </button>
       <button id="tab-transport" class="tab-btn" role="tab" type="button" data-tab="transport">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/></svg>
-        交通票券 & 匯率
+        交通 & 匯率
       </button>
       <button id="tab-checklist" class="tab-btn" role="tab" type="button" data-tab="checklist">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span>搶飛清單</span>
-        <span id="checklist-badge" class="tab-count">0/9</span>
+        <span id="checklist-badge" class="tab-count">0/10</span>
       </button>
     </nav>
 
-    <!-- ===================== TAB 1: DAILY ITINERARY ===================== -->
     <main>
+      <!-- ===================== TAB 1: DAILY ITINERARY ===================== -->
       <section id="panel-itinerary" class="panel">
         <div class="card controls-bar">
           <div class="controls-top">
@@ -130,13 +135,13 @@
         <div id="itinerary-content" class="panel"></div>
       </section>
 
-      <!-- ===================== TAB 2: ROUTE & ACCOMMODATION ===================== -->
+      <!-- ===================== TAB 2: ROUTE & TUNING ===================== -->
       <section id="panel-route" class="panel hidden">
         <div class="card">
           <div class="section-head section-head-row">
             <div>
               <h2 class="section-title">北至南鐵道路線圖（點擊城市查看詳情）</h2>
-              <p class="section-sub">瑞士 7 晚（8 日 Pass 剛好用盡）＋ 意大利 9 晚（高鐵串聯）</p>
+              <p class="section-sub">原初稿：瑞士 7 晚（8 日 Pass 剛好用盡）＋ 意大利 9 晚（高鐵串聯）</p>
             </div>
             <div class="legend-row">
               <span class="legend-item"><span class="legend-dot" style="background:var(--swiss)"></span>瑞士 SBB / 景觀列車</span>
@@ -172,14 +177,35 @@
 
         <div class="card">
           <div class="section-head">
-            <h2 class="section-title">行程待定微調選項（同太太商量標記）</h2>
-            <p class="section-sub">呢 3 個係初稿留返俾你哋拍板嘅選項，揀好會自動記低喺本機瀏覽器。</p>
+            <h2 class="section-title">已討論嘅 4 個行程微調選項（待最終拍板）</h2>
+            <p class="section-sub">12/13 已新增 Day 1 安排及「瑞士約 6 日＋意大利 10 晚」方案，揀好會自動記低喺本機瀏覽器。</p>
           </div>
-          <div id="tuning-options" class="grid-3"></div>
+          <div id="tuning-options" class="grid-2"></div>
         </div>
       </section>
 
-      <!-- ===================== TAB 3: TRANSPORT & CURRENCY ===================== -->
+      <!-- ===================== TAB 3: CURATED HOTELS ===================== -->
+      <section id="panel-hotels" class="panel hidden">
+        <div class="card controls-bar">
+          <div class="controls-top">
+            <div>
+              <h2 class="section-title">7 城火車友善選區貼士與精選酒店清單</h2>
+              <p class="section-sub">2026/12/13 更新 · 點擊星號可收藏心水酒店（僅存本機）</p>
+            </div>
+            <div class="filter-group">
+              <button id="hotel-filter-all" class="btn" type="button" data-hotel-filter="all">全部 7 城</button>
+              <button id="hotel-filter-CH" class="btn" type="button" data-hotel-filter="CH">🇨🇭 瑞士</button>
+              <button id="hotel-filter-IT" class="btn" type="button" data-hotel-filter="IT">🇮🇹 意大利</button>
+              <button id="hotel-filter-fav" class="btn" type="button" data-hotel-filter="fav">★ 只睇心水</button>
+            </div>
+          </div>
+          <div id="hotel-city-pills" class="day-strip"></div>
+        </div>
+
+        <div id="hotels-list" class="panel"></div>
+      </section>
+
+      <!-- ===================== TAB 4: TRANSPORT & CURRENCY ===================== -->
       <section id="panel-transport" class="panel hidden">
         <div class="card">
           <div class="section-head section-head-row">
@@ -205,11 +231,11 @@
                 <input id="curr-amount" class="curr-amount" type="number" value="49" min="0" />
               </div>
               <div class="quick-chips">
-                <button class="quick-chip" type="button" data-amt="15">15</button>
-                <button class="quick-chip" type="button" data-amt="36">36</button>
+                <button class="quick-chip" type="button" data-amt="25">25</button>
+                <button class="quick-chip" type="button" data-amt="27">27</button>
+                <button class="quick-chip" type="button" data-amt="40">40</button>
                 <button class="quick-chip" type="button" data-amt="49">49</button>
                 <button class="quick-chip" type="button" data-amt="90">90</button>
-                <button class="quick-chip" type="button" data-amt="200">200</button>
               </div>
             </div>
 
@@ -256,12 +282,12 @@
             </div>
             <div class="info-list">
               <div class="info-row">
-                <span>冰河列車 PE 902 強制訂位費（3/31）</span>
+                <div><strong>冰河列車 PE 902 強制訂位費</strong><div class="section-sub">出發前 93 日開賣（3/31 → 12/28）</div></div>
                 <strong class="mono">~CHF 49/人</strong>
               </div>
               <div class="info-row">
-                <span>伯連納列車 PE 951 強制訂位費（4/01）</span>
-                <strong class="mono">~CHF 32–36/人</strong>
+                <div><strong>伯連納列車 PE 951 強制訂位費</strong><div class="section-sub">Chur 出發冬季訂位（現已開放；紅火車免訂位）</div></div>
+                <strong class="mono">~CHF 40/人</strong>
               </div>
             </div>
           </div>
@@ -300,15 +326,15 @@
         </div>
       </section>
 
-      <!-- ===================== TAB 4: CHECKLIST & ALERTS ===================== -->
+      <!-- ===================== TAB 5: CHECKLIST & ALERTS ===================== -->
       <section id="panel-checklist" class="panel hidden">
         <div class="card">
           <div class="section-head section-head-row">
             <div>
-              <h2 class="section-title">關鍵搶飛與預訂清單</h2>
+              <h2 class="section-title">關鍵搶飛與預訂清單（2026/12/13 實查更新）</h2>
               <p class="section-sub">剔選與自訂項目會自動儲存在你嘅手機／電腦瀏覽器</p>
             </div>
-            <strong id="progress-text" style="font-size:13px;color:var(--primary);font-variant-numeric:tabular-nums;">0 / 9 完成</strong>
+            <strong id="progress-text" style="font-size:13px;color:var(--primary);font-variant-numeric:tabular-nums;">0 / 10 完成</strong>
           </div>
 
           <div class="progress-track"><div id="progress-bar" class="progress-fill" style="width:0%"></div></div>

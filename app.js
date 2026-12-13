@@ -1,6 +1,6 @@
 (() => {
   const DATA = window.TRIP_DATA;
-  const STORAGE_KEY = 'swiss_italy_2027_live_v1';
+  const STORAGE_KEY = 'swiss_italy_2027_live_v2';
 
   let state = {
     activeTab: 'itinerary',
@@ -10,26 +10,33 @@
     viewMode: 'single',
     planChoice: { 1: 'A', 13: 'A' },
     selectedCity: 'grindelwald',
+    hotelFilter: 'all',
+    hotelCityFilter: 'all',
+    favHotels: {},
     checkedTasks: {},
     customTasks: [],
     dayNotes: {},
-    tuningChoices: { 'opt-florence': 'A', 'opt-chur': 'A', 'opt-snow': 'A' },
+    tuningChoices: { 'opt-day1': 'A', 'opt-ch-days': 'A', 'opt-chur': 'A', 'opt-florence': 'A' },
     privatePnr: '',
     rates: { CHF: 8.9, EUR: 8.4 },
     theme: ''
   };
 
   try {
+    // Migrate seamlessly from v1 if present
+    const legacy = JSON.parse(localStorage.getItem('swiss_italy_2027_live_v1') || '{}');
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const merged = { ...legacy, ...saved };
     state = {
       ...state,
-      ...saved,
-      planChoice: { ...state.planChoice, ...(saved.planChoice || {}) },
-      checkedTasks: { ...(saved.checkedTasks || {}) },
-      customTasks: Array.isArray(saved.customTasks) ? saved.customTasks : [],
-      dayNotes: { ...(saved.dayNotes || {}) },
-      tuningChoices: { ...state.tuningChoices, ...(saved.tuningChoices || {}) },
-      rates: { ...state.rates, ...(saved.rates || {}) }
+      ...merged,
+      planChoice: { ...state.planChoice, ...(merged.planChoice || {}) },
+      favHotels: { ...(merged.favHotels || {}) },
+      checkedTasks: { ...(merged.checkedTasks || {}) },
+      customTasks: Array.isArray(merged.customTasks) ? merged.customTasks : [],
+      dayNotes: { ...(merged.dayNotes || {}) },
+      tuningChoices: { ...state.tuningChoices, ...(merged.tuningChoices || {}) },
+      rates: { ...state.rates, ...(merged.rates || {}) }
     };
   } catch (e) {}
 
@@ -37,6 +44,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         planChoice: state.planChoice,
+        favHotels: state.favHotels,
         checkedTasks: state.checkedTasks,
         customTasks: state.customTasks,
         dayNotes: state.dayNotes,
@@ -59,6 +67,10 @@
 
   function mapsUrl(query) {
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+  }
+
+  function bookingSearchUrl(hotelName) {
+    return 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(hotelName);
   }
 
   function showToast(msg) {
@@ -109,11 +121,12 @@
   // ==================== TABS ====================
   function switchTab(tab) {
     state.activeTab = tab;
-    ['itinerary', 'route', 'transport', 'checklist'].forEach((t) => {
+    ['itinerary', 'route', 'hotels', 'transport', 'checklist'].forEach((t) => {
       document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
       document.getElementById('tab-' + t).classList.toggle('is-active', t === tab);
     });
     if (tab === 'route') renderRouteTab();
+    if (tab === 'hotels') renderHotelsTab();
     if (tab === 'checklist') renderChecklistTab();
   }
 
@@ -269,6 +282,13 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function jumpToHotels(cityId) {
+    state.hotelFilter = 'all';
+    state.hotelCityFilter = cityId;
+    switchTab('hotels');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   // ==================== ROUTE TAB ====================
   function renderRouteTab() {
     const nodesGroup = document.getElementById('svg-nodes');
@@ -304,9 +324,12 @@
           <span class="badge" style="color:var(--primary)">${sel.nights} 晚（${sel.dates}）</span>
         </div>
         <div style="font-size:13px;">亮點：${escHtml(sel.highlight)}</div>
-        <div class="section-sub" style="margin-top:2px;">住宿貼士：${escHtml(sel.tip)}</div>
+        <div class="section-sub" style="margin-top:2px;">選區貼士：${escHtml(sel.tip)}</div>
       </div>
-      <button class="btn btn-primary" type="button" data-jump-day="${sel.startDay}">睇 Day ${sel.startDay} 行程 →</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0;">
+        <button class="btn" type="button" data-jump-hotel="${sel.id}">精選酒店</button>
+        <button class="btn btn-primary" type="button" data-jump-day="${sel.startDay}">睇 Day ${sel.startDay} →</button>
+      </div>
     `;
 
     document.getElementById('stays-grid').innerHTML = DATA.stays.map((s) => `
@@ -329,12 +352,111 @@
             <p class="section-sub" style="margin-top:4px;line-height:1.55;">${escHtml(opt.desc)}</p>
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;">
-            <button class="btn ${chosen === 'A' ? 'btn-primary' : ''}" style="justify-content:flex-start;white-space:normal;text-align:left;" type="button" data-tune-id="${opt.id}" data-tune-val="A">${chosen === 'A' ? '✓ ' : ''}${escHtml(opt.optionA)}</button>
-            <button class="btn ${chosen === 'B' ? 'btn-primary' : ''}" style="justify-content:flex-start;white-space:normal;text-align:left;" type="button" data-tune-id="${opt.id}" data-tune-val="B">${chosen === 'B' ? '✓ ' : ''}${escHtml(opt.optionB)}</button>
+            ${opt.options.map((o) => `
+              <button class="btn ${chosen === o.val ? 'btn-primary' : ''}" style="justify-content:flex-start;white-space:normal;text-align:left;" type="button" data-tune-id="${opt.id}" data-tune-val="${o.val}">
+                ${chosen === o.val ? '✓ ' : ''}${escHtml(o.label)}
+              </button>
+            `).join('')}
           </div>
         </div>
       `;
     }).join('');
+  }
+
+  // ==================== HOTELS TAB ====================
+  function updateFavHotelCount() {
+    const count = Object.values(state.favHotels).filter(Boolean).length;
+    const badge = document.getElementById('fav-hotel-badge');
+    if (badge) badge.textContent = String(count);
+  }
+
+  function renderHotelsTab() {
+    updateFavHotelCount();
+    ['all', 'CH', 'IT', 'fav'].forEach((f) => {
+      const btn = document.getElementById('hotel-filter-' + f);
+      if (btn) btn.classList.toggle('btn-primary', state.hotelFilter === f);
+    });
+
+    // City quick pills
+    const pills = document.getElementById('hotel-city-pills');
+    pills.innerHTML = `
+      <button class="day-chip ${state.hotelCityFilter === 'all' ? 'is-active' : ''}" type="button" data-hotel-city="all">
+        <div class="day-chip-top">全部城市</div>
+      </button>
+      ${DATA.hotelsByCity.map((c) => `
+        <button class="day-chip ${state.hotelCityFilter === c.cityId ? 'is-active' : ''}" type="button" data-hotel-city="${c.cityId}">
+          <div class="day-chip-top">${c.country === 'CH' ? '🇨🇭' : '🇮🇹'} ${escHtml(c.cityName.split(' ')[0])}</div>
+        </button>
+      `).join('')}
+    `;
+
+    const groups = DATA.hotelsByCity.filter((g) => {
+      if (state.hotelCityFilter !== 'all' && g.cityId !== state.hotelCityFilter) return false;
+      if (state.hotelFilter === 'CH' || state.hotelFilter === 'IT') return g.country === state.hotelFilter;
+      return true;
+    }).map((g) => {
+      const hotels = state.hotelFilter === 'fav'
+        ? g.hotels.filter((h) => state.favHotels[h.id])
+        : g.hotels;
+      return { ...g, hotels };
+    }).filter((g) => g.hotels.length > 0);
+
+    const container = document.getElementById('hotels-list');
+    if (!groups.length) {
+      container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);padding:32px;">未有收藏心水酒店。點一下酒店右上角嘅「☆ 收藏」就可以加入心水清單！</div>`;
+      return;
+    }
+
+    container.innerHTML = groups.map((g) => `
+      <article class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="section-head section-head-row" style="margin-bottom:0;">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <h3 class="section-title">${g.country === 'CH' ? '🇨🇭' : '🇮🇹'} ${escHtml(g.cityName)}</h3>
+              <span class="badge">${escHtml(g.nights)}</span>
+            </div>
+          </div>
+          <span class="badge" style="color:${g.urgency.includes('🔥') ? 'var(--danger)' : 'var(--text-muted)'}">${escHtml(g.urgency)}</span>
+        </div>
+
+        <div class="alert-banner">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span><strong>選區貼士：</strong>${escHtml(g.areaTip)}</span>
+        </div>
+
+        <div class="grid-2">
+          ${g.hotels.map((h) => {
+            const isFav = !!state.favHotels[h.id];
+            const isUpgrade = h.tier.includes('升級') || h.tier.includes('浪漫') || h.tier.includes('質感');
+            return `
+              <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                    <div>
+                      <span class="tag ${isUpgrade ? 'tag-train' : 'tag-food'}" style="display:inline-block;margin-bottom:6px;">${escHtml(h.tier)}</span>
+                      <div style="font-size:14.5px;font-weight:750;">${escHtml(h.name)}</div>
+                    </div>
+                    <button class="btn ${isFav ? 'btn-primary' : ''}" type="button" data-fav-hotel="${h.id}" style="padding:5px 9px;">
+                      ${isFav ? '★ 已收藏' : '☆ 收藏'}
+                    </button>
+                  </div>
+                  <p class="section-sub" style="margin-top:6px;line-height:1.55;">${escHtml(h.desc)}</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <a class="map-link" href="${mapsUrl(h.map)}" target="_blank" rel="noopener noreferrer">
+                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Google 地圖
+                  </a>
+                  <a class="map-link" href="${bookingSearchUrl(h.map)}" target="_blank" rel="noopener noreferrer">
+                    查房價 ↗
+                  </a>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </article>
+    `).join('');
   }
 
   // ==================== CURRENCY ====================
@@ -519,6 +641,11 @@
         renderRouteTab();
         return;
       }
+      const jumpHotel = e.target.closest('[data-jump-hotel]');
+      if (jumpHotel) {
+        jumpToHotels(jumpHotel.dataset.jumpHotel);
+        return;
+      }
       const jump = e.target.closest('[data-jump-day]');
       if (jump) {
         jumpToDay(Number(jump.dataset.jumpDay));
@@ -530,6 +657,31 @@
         saveState();
         renderRouteTab();
         showToast('已記低路線意向');
+      }
+    });
+
+    document.getElementById('panel-hotels').addEventListener('click', (e) => {
+      const filterBtn = e.target.closest('[data-hotel-filter]');
+      if (filterBtn) {
+        state.hotelFilter = filterBtn.dataset.hotelFilter;
+        state.hotelCityFilter = 'all';
+        renderHotelsTab();
+        return;
+      }
+      const cityBtn = e.target.closest('[data-hotel-city]');
+      if (cityBtn) {
+        state.hotelCityFilter = cityBtn.dataset.hotelCity;
+        if (state.hotelFilter === 'CH' || state.hotelFilter === 'IT') state.hotelFilter = 'all';
+        renderHotelsTab();
+        return;
+      }
+      const favBtn = e.target.closest('[data-fav-hotel]');
+      if (favBtn) {
+        const id = favBtn.dataset.favHotel;
+        state.favHotels[id] = !state.favHotels[id];
+        saveState();
+        renderHotelsTab();
+        showToast(state.favHotels[id] ? '已加入心水酒店' : '已取消收藏');
       }
     });
 
@@ -590,7 +742,7 @@
   function initOfflineSupport() {
     const statusEl = document.getElementById('offline-status');
     const updateNet = () => {
-      statusEl.textContent = navigator.onLine ? '狀態：在線（行程資料已自動緩存）' : '狀態：離線模式（照常瀏覽全部行程）';
+      statusEl.textContent = navigator.onLine ? '狀態：在線（已自動緩存最新版本）' : '狀態：離線模式（照常瀏覽全部行程）';
     };
     window.addEventListener('online', updateNet);
     window.addEventListener('offline', updateNet);
@@ -602,12 +754,14 @@
   }
 
   // ==================== INIT ====================
+  document.getElementById('updated-badge').textContent = `${DATA.lastUpdated} 更新`;
   document.getElementById('rate-chf').value = state.rates.CHF;
   document.getElementById('rate-eur').value = state.rates.EUR;
   applyTheme();
   updateCountdown();
   renderPnrButton();
   calcCurrency();
+  updateFavHotelCount();
   updateChecklistCounts();
   bindEvents();
   switchTab('itinerary');
