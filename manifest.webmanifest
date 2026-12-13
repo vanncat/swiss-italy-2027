@@ -1,0 +1,18 @@
+{
+  "name": "2027 瑞士＋意大利 17日鐵道之旅",
+  "short_name": "瑞意2027",
+  "description": "2027年3月25日至4月10日 瑞士＋意大利17日二人火車精華遊行程網",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#b9382c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
