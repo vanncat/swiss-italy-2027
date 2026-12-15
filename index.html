@@ -28,7 +28,7 @@
             <span>17 日 16 晚 · 二人鐵道行</span>
           </div>
           <h1 class="hero-title">瑞士 ＋ 意大利 17 日火車精華遊</h1>
-          <p class="hero-subtitle">由北向南唔走回頭路：格林德瓦 → 策馬特 → 冰河／伯連納景觀列車 → 米蘭 → 威尼斯 → 佛羅倫斯 → 羅馬</p>
+          <p class="hero-subtitle">定案路線（版本一）：琉森順遊 → 格林德瓦 3晚 → 策馬特 2晚 → 庫爾 1晚 → 伯連納列車 → 米蘭 2晚 → 威尼斯 3晚 → 佛羅倫斯 2晚 → 羅馬 3晚</p>
         </div>
 
         <div class="hero-actions">
@@ -91,11 +91,11 @@
       </button>
       <button id="tab-route" class="tab-btn" role="tab" type="button" data-tab="route">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-        路線與微調
+        路線總覽
       </button>
       <button id="tab-hotels" class="tab-btn" role="tab" type="button" data-tab="hotels">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7v11m0-4h18m0 4v-8a2 2 0 0 0-2-2H5"/><circle cx="7" cy="10" r="1.5"/></svg>
-        <span>精選酒店</span>
+        <span>精選住宿</span>
         <span id="fav-hotel-badge" class="tab-count">0</span>
       </button>
       <button id="tab-transport" class="tab-btn" role="tab" type="button" data-tab="transport">
@@ -105,7 +105,7 @@
       <button id="tab-checklist" class="tab-btn" role="tab" type="button" data-tab="checklist">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span>搶飛清單</span>
-        <span id="checklist-badge" class="tab-count">0/10</span>
+        <span id="checklist-badge" class="tab-count">0/9</span>
       </button>
     </nav>
 
@@ -116,8 +116,8 @@
           <div class="controls-top">
             <div class="filter-group">
               <button id="filter-all" class="btn" type="button" data-region="all">全部 17 日</button>
-              <button id="filter-CH" class="btn" type="button" data-region="CH">🇨🇭 瑞士段 (D1–D8)</button>
-              <button id="filter-IT" class="btn" type="button" data-region="IT">🇮🇹 意大利段 (D9–D17)</button>
+              <button id="filter-CH" class="btn" type="button" data-region="CH">🇨🇭 瑞士段 (D1–D7)</button>
+              <button id="filter-IT" class="btn" type="button" data-region="IT">🇮🇹 意大利段 (D8–D17)</button>
             </div>
 
             <div class="search-row">
@@ -140,11 +140,11 @@
         <div class="card">
           <div class="section-head section-head-row">
             <div>
-              <h2 class="section-title">北至南鐵道路線圖（點擊城市查看詳情）</h2>
-              <p class="section-sub">原初稿：瑞士 7 晚（8 日 Pass 剛好用盡）＋ 意大利 9 晚（高鐵串聯）</p>
+              <h2 class="section-title">北至南鐵道路線圖（已拍板版本一）</h2>
+              <p class="section-sub">瑞士 6 晚（半價卡＋伯連納列車）＋ 意大利 10 晚（高鐵串聯）· 點擊城市查看詳情</p>
             </div>
             <div class="legend-row">
-              <span class="legend-item"><span class="legend-dot" style="background:var(--swiss)"></span>瑞士 SBB / 景觀列車</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--swiss)"></span>瑞士 SBB / 伯連納列車</span>
               <span class="legend-item"><span class="legend-dot" style="background:var(--italy)"></span>意大利高鐵</span>
             </div>
           </div>
@@ -153,9 +153,9 @@
             <svg id="route-svg" class="route-svg" viewBox="0 0 820 230" role="img" aria-label="瑞士至意大利鐵道路線圖">
               <path d="M 55 88 L 155 118 L 245 148 L 355 110 L 445 135" fill="none" stroke="var(--swiss)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M 445 135 L 555 108 L 650 142 L 755 162" fill="none" stroke="var(--italy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-              <text x="105" y="92" text-anchor="middle" fill="var(--text-muted)" font-size="12">2h45m</text>
+              <text x="105" y="90" text-anchor="middle" fill="var(--text-muted)" font-size="12">琉森+黃金</text>
               <text x="196" y="152" text-anchor="middle" fill="var(--text-muted)" font-size="12">3h10m</text>
-              <text x="302" y="114" text-anchor="middle" fill="var(--swiss)" font-size="12" font-weight="600">冰河 5.5h</text>
+              <text x="302" y="114" text-anchor="middle" fill="var(--swiss)" font-size="12" font-weight="600">普通快車 4h45m</text>
               <text x="404" y="106" text-anchor="middle" fill="var(--swiss)" font-size="12" font-weight="600">伯連納+RE8</text>
               <text x="502" y="108" text-anchor="middle" fill="var(--italy)" font-size="12">2h27m</text>
               <text x="605" y="112" text-anchor="middle" fill="var(--italy)" font-size="12">2h15m</text>
@@ -169,18 +169,18 @@
 
         <div class="card">
           <div class="section-head section-head-row">
-            <h2 class="section-title">7 城住宿分配（共 16 晚）</h2>
-            <p class="section-sub">點擊可直接跳去對應行程</p>
+            <h2 class="section-title">7 城住宿分配（共 16 晚｜瑞士 6 晚＋意大利 10 晚）</h2>
+            <p class="section-sub">點擊可直接跳去對應行程（Day 1 順停琉森 0 晚）</p>
           </div>
           <div id="stays-grid" class="grid-3"></div>
         </div>
 
         <div class="card">
           <div class="section-head">
-            <h2 class="section-title">已討論嘅 4 個行程微調選項（待最終拍板）</h2>
-            <p class="section-sub">12/13 已新增 Day 1 安排及「瑞士約 6 日＋意大利 10 晚」方案，揀好會自動記低喺本機瀏覽器。</p>
+            <h2 class="section-title">剩餘可彈性微調小項（版本一定案基礎上）</h2>
+            <p class="section-sub">大路線同半價卡已拍板，以下 3 項可隨時按心情微調，揀好會記低喺本機。</p>
           </div>
-          <div id="tuning-options" class="grid-2"></div>
+          <div id="tuning-options" class="grid-3"></div>
         </div>
       </section>
 
@@ -236,14 +236,14 @@
                   <option value="EUR">🇪🇺 EUR</option>
                   <option value="HKD">🇭🇰 HKD</option>
                 </select>
-                <input id="curr-amount" class="curr-amount" type="number" value="49" min="0" />
+                <input id="curr-amount" class="curr-amount" type="number" value="150" min="0" />
               </div>
               <div class="quick-chips">
-                <button class="quick-chip" type="button" data-amt="25">25</button>
                 <button class="quick-chip" type="button" data-amt="27">27</button>
+                <button class="quick-chip" type="button" data-amt="36">36</button>
                 <button class="quick-chip" type="button" data-amt="40">40</button>
-                <button class="quick-chip" type="button" data-amt="49">49</button>
-                <button class="quick-chip" type="button" data-amt="90">90</button>
+                <button class="quick-chip" type="button" data-amt="100.4">100.4</button>
+                <button class="quick-chip" type="button" data-amt="150">150</button>
               </div>
             </div>
 
@@ -264,45 +264,45 @@
         <div class="grid-2">
           <div class="card">
             <div class="section-head section-head-row">
-              <h2 class="section-title">🇨🇭 瑞士段（3/25 – 4/01）</h2>
-              <span class="badge" style="color:var(--primary)">8 日 Swiss Travel Pass</span>
+              <h2 class="section-title">🇨🇭 瑞士段（3/25 – 3/31｜6 晚）</h2>
+              <span class="badge badge-primary">🏆 半價卡 CHF 150/人</span>
             </div>
             <p class="section-sub" style="margin-bottom:12px;">
-              由 Day 1 蘇黎世落機包到 Day 8 伯連納列車抵達意大利 Tirano 邊境，剛好連續 8 日用到盡！全瑞士火車、巴士、遊船及超過 500 間博物館免費。
+              2027 實價精算大勝！全程連半價卡 CHF 150＋少女峰約 <strong>CHF 440/人</strong>，比 8 日 Swiss Travel Pass（CHF 590/人）<strong>兩人合共慳 HKD 2,700–3,000</strong>！配官方 <strong>SBB App EasyRide</strong> 上落車一滑自動扣半價最抵飛。
             </p>
             <div class="grid-2" style="margin-bottom:12px;">
               <div class="sub-card">
                 <div style="font-weight:700;font-size:13px;">少女峰 Jungfraujoch</div>
-                <div class="section-sub">Grindelwald 段享 75 折</div>
+                <div class="section-sub">半價卡 5 折（來回 CHF 100.40）</div>
               </div>
               <div class="sub-card">
                 <div style="font-weight:700;font-size:13px;">First 費斯特纜車</div>
-                <div class="section-sub">半價（50% off）</div>
+                <div class="section-sub">5 折（來回約 CHF 36）</div>
               </div>
               <div class="sub-card">
-                <div style="font-weight:700;font-size:13px;">Gornergrat 齒軌火車</div>
-                <div class="section-sub">半價（50% off）</div>
+                <div style="font-weight:700;font-size:13px;">Gornergrat / 冰川天堂</div>
+                <div class="section-sub">同樣享 5 折優惠</div>
               </div>
               <div class="sub-card">
-                <div style="font-weight:700;font-size:13px;">馬特洪峰冰川天堂</div>
-                <div class="section-sub">半價（50% off）</div>
+                <div style="font-weight:700;font-size:13px;">長途再慳貼士</div>
+                <div class="section-sub">3/30 策馬特→庫爾搶 Supersaver / Saver Day Pass（CHF 29–39）</div>
               </div>
             </div>
             <div class="info-list">
               <div class="info-row">
-                <div><strong>冰河列車 PE 902 強制訂位費</strong><div class="section-sub">出發前 93 日開賣（3/31 → 12/28）</div></div>
-                <strong class="mono">~CHF 49/人</strong>
+                <div><strong>伯連納列車 PE 951 強制訂位費（3/31）</strong><div class="section-sub">08:17 Chur → Tirano（現已開賣，揀右邊窗口位！）</div></div>
+                <strong class="mono">~CHF 40/人</strong>
               </div>
               <div class="info-row">
-                <div><strong>伯連納列車 PE 951 強制訂位費</strong><div class="section-sub">Chur 出發冬季訂位（現已開放；紅火車免訂位）</div></div>
-                <strong class="mono">~CHF 40/人</strong>
+                <div><strong>冰河列車（已取消）</strong><div class="section-sub">3/30 改搭 13:37 SBB 普通快車去庫爾，免訂位費</div></div>
+                <strong class="mono">慳 CHF 49/人</strong>
               </div>
             </div>
           </div>
 
           <div class="card">
             <div class="section-head section-head-row">
-              <h2 class="section-title">🇮🇹 意大利段（4/01 – 4/10）</h2>
+              <h2 class="section-title">🇮🇹 意大利段（3/31 – 4/10｜10 晚）</h2>
               <span class="badge" style="color:var(--italy)">點對點早鳥票最抵</span>
             </div>
             <p class="section-sub" style="margin-bottom:12px;">
@@ -310,7 +310,7 @@
             </p>
             <div class="info-list">
               <div class="info-row">
-                <div><strong>Tirano → Milan（RE8）</strong><div class="section-sub">4/01 14:08–16:40 直達 · 現場/App 買</div></div>
+                <div><strong>Tirano → Milan（RE8）</strong><div class="section-sub">3/31 14:08–16:40 直達 · 現場/App 買</div></div>
                 <strong class="mono">~€12–13</strong>
               </div>
               <div class="info-row">
@@ -339,10 +339,10 @@
         <div class="card">
           <div class="section-head section-head-row">
             <div>
-              <h2 class="section-title">關鍵搶飛與預訂清單（2026/12/13 實查更新）</h2>
+              <h2 class="section-title">關鍵搶飛與預訂清單（2026/12/14 版本一定案）</h2>
               <p class="section-sub">剔選與自訂項目會自動儲存在你嘅手機／電腦瀏覽器</p>
             </div>
-            <strong id="progress-text" style="font-size:13px;color:var(--primary);font-variant-numeric:tabular-nums;">0 / 10 完成</strong>
+            <strong id="progress-text" style="font-size:13px;color:var(--primary);font-variant-numeric:tabular-nums;">0 / 9 完成</strong>
           </div>
 
           <div class="progress-track"><div id="progress-bar" class="progress-fill" style="width:0%"></div></div>

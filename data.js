@@ -1,18 +1,18 @@
-// 2027 瑞士＋意大利 17日鐵道之旅 — 行程資料檔（2026/12/13 更新）
+// 2027 瑞士＋意大利 17日鐵道之旅 — 行程資料檔（2026/12/14 版本一定案）
 // 日後修改行程、加餐廳或加酒店資料，直接編輯呢個檔案就得！
 
 window.TRIP_DATA = {
-  lastUpdated: '2026.12.13 · 格林德瓦實查',
+  lastUpdated: '2026.12.14 · 版本一定案',
   tripStartISO: '2027-03-25T00:45:00+08:00',
 
   stays: [
-    { id: 'grindelwald', name: '格林德瓦', en: 'Grindelwald', country: 'CH', nights: 3, dates: '3/25 – 3/28', startDay: 1, x: 155, y: 118, highlight: '少女峰、First 懸崖步道、勞特布龍嫩、黃金列車段', tip: '揀火車站周邊（Dorfstrasse 主街）最方便去 Coop 同搭 First 纜車，或揀 Terminal 隔離直上少女峰；務必揀「South / Eiger View」' },
-    { id: 'zermatt', name: '策馬特', en: 'Zermatt', country: 'CH', nights: 3, dates: '3/28 – 3/31', startDay: 4, x: 245, y: 148, highlight: '馬特洪峰、Gornergrat、冰川天堂、無車雪山小鎮', tip: '無車小鎮，大部分酒店提供免費電動車車站接送（提早 email 預約）；想喺房睇日照金山必揀 Matterhorn View' },
-    { id: 'chur', name: '庫爾', en: 'Chur', country: 'CH', nights: 1, dates: '3/31 – 4/01', startDay: 7, x: 355, y: 110, highlight: '冰河列車＋伯連納列車最佳接駁點、瑞士最古老古城', tip: '配合第二朝 08:17 伯連納早車，住火車站步行 10 分鐘內最輕鬆' },
-    { id: 'milan', name: '米蘭', en: 'Milan', country: 'IT', nights: 1, dates: '4/01 – 4/02', startDay: 8, x: 445, y: 135, highlight: '伯連納線入意大利中轉站、米蘭大教堂、迴廊', tip: '短留 1–2 晚住 Milano Centrale 西面／南面光猛區最慳搬喼時間，地鐵 4 站到大教堂' },
-    { id: 'venice', name: '威尼斯', en: 'Venice', country: 'IT', nights: 3, dates: '4/02 – 4/05', startDay: 9, x: 555, y: 108, highlight: '聖馬可廣場、貢多拉、彩色島＋玻璃島、水都夜景', tip: '最大避坑＝避免抬大喼上落多條石橋！首選車站出門「零過橋」或碼頭旁本島酒店' },
-    { id: 'florence', name: '佛羅倫斯', en: 'Florence', country: 'IT', nights: 2, dates: '4/05 – 4/07', startDay: 12, x: 650, y: 142, highlight: '百花大教堂、烏菲茲美術館、米開朗基羅廣場日落', tip: '住 Firenze S.M.N. 火車站至百花大教堂之間，拖行李 5 分鐘到，步行去景點均約 10 分鐘內' },
-    { id: 'rome', name: '羅馬', en: 'Rome', country: 'IT', nights: 3, dates: '4/07 – 4/10', startDay: 14, x: 755, y: 162, highlight: '鬥獸場、古羅馬廣場、梵蒂岡博物館、萬神殿', tip: '避開正貼住 Termini 車站邊緣較雜小巷！首選 Via Nazionale / Repubblica / Monti 區或萬神殿一帶' }
+    { id: 'grindelwald', name: '格林德瓦', en: 'Grindelwald', country: 'CH', nights: 3, dates: '3/25 – 3/28', startDay: 1, x: 155, y: 118, highlight: 'Day 1 順遊琉森＋黃金列車入谷、少女峰、First 懸崖步道、勞特布龍嫩', tip: '揀火車站周邊（Dorfstrasse 主街）最方便去 Coop 同搭 First 纜車，或揀 Terminal 隔離直上少女峰；務必揀「South / Eiger View」' },
+    { id: 'zermatt', name: '策馬特', en: 'Zermatt', country: 'CH', nights: 2, dates: '3/28 – 3/30', startDay: 4, x: 245, y: 148, highlight: '馬特洪峰日照金山、Gornergrat、冰川天堂（3/30 上晝可補景，13:37 先出發去庫爾！）', tip: '無車小鎮，大部分酒店提供免費電動車車站接送（提早 email 預約）；想喺房睇日照金山必揀 Matterhorn View' },
+    { id: 'chur', name: '庫爾', en: 'Chur', country: 'CH', nights: 1, dates: '3/30 – 3/31', startDay: 6, x: 355, y: 110, highlight: '3/31 朝早 08:17 搭伯連納景觀列車跨國入意大利最佳接駁點、瑞士最古老古城', tip: '配合第二朝 08:17 伯連納早車，住火車站步行 10 分鐘內最輕鬆' },
+    { id: 'milan', name: '米蘭', en: 'Milan', country: 'IT', nights: 2, dates: '3/31 – 4/02', startDay: 7, x: 445, y: 135, highlight: '伯連納線入意大利首站；4/01 完整一日行大教堂登頂、迴廊、《最後的晚餐》／購物', tip: '短留 2 晚住 Milano Centrale 西面／南面光猛區最慳搬喼時間，地鐵 4 站到大教堂' },
+    { id: 'venice', name: '威尼斯', en: 'Venice', country: 'IT', nights: 3, dates: '4/02 – 4/05', startDay: 9, x: 555, y: 108, highlight: '聖馬可廣場、貢多拉、4/04 跳島彩色島＋玻璃島（避免費博物館日人潮）', tip: '最大避坑＝避免抬大喼上落多條石橋！首選車站出門「零過橋」或碼頭旁本島酒店' },
+    { id: 'florence', name: '佛羅倫斯', en: 'Florence', country: 'IT', nights: 2, dates: '4/05 – 4/07', startDay: 12, x: 650, y: 142, highlight: '4/05 睇日落食 T 骨牛扒（避星期一休館）；4/06 百花大教堂、烏菲茲／大衛像', tip: '住 Firenze S.M.N. 火車站至百花大教堂之間，拖行李 5 分鐘到，步行去景點均約 10 分鐘內' },
+    { id: 'rome', name: '羅馬', en: 'Rome', country: 'IT', nights: 3, dates: '4/07 – 4/10', startDay: 14, x: 755, y: 162, highlight: '4/07 市中心；4/08 鬥獸場＋古羅馬廣場；4/09 梵蒂岡（避星期三教宗公開接見）', tip: '避開正貼住 Termini 車站邊緣較雜小巷！首選 Via Nazionale / Repubblica / Monti 區或萬神殿一帶' }
   ],
 
   hotelsByCity: [
@@ -21,10 +21,10 @@ window.TRIP_DATA = {
       cityName: '格林德瓦 Grindelwald',
       country: 'CH',
       nights: '3 晚（3/25 四 – 3/28 日）',
-      budgetLabel: '預算約 HKD 6,000–7,000 · 12/13 實查有房',
-      urgency: '🔥 頭 3 晚優先揀 · 撞正復活節',
+      budgetLabel: '預算約 HKD 6,000–7,000 · 實查有房',
+      urgency: '🔥 頭 3 晚優先鎖定 · 撞正復活節',
       areaTip: '揀 Grindelwald 火車站周邊（Dorfstrasse 主街）最方便去 Coop、食飯同搭 First 纜車；或揀 Grindelwald Terminal 隔離方便搭艾格快線上少女峰。訂房務必確認寫明「South / Eiger View（望艾格峰）」。',
-      extraTip: '揀樓小提示：3/26 係 Good Friday，如揀 Airbnb 記得 3/25（四）中午到埗先去 Coop 買定 3/26 食材！酒店總價已計埋當地旅遊稅約 HKD 284。',
+      extraTip: '揀樓小提示：3/26 係 Good Friday，如揀 Airbnb 記得 3/25（四）19:00 前去主街 Coop 買定 3/26 食材！酒店總價已計埋當地旅遊稅約 HKD 284。',
       hotels: [
         // 🏡 Airbnb 整間公寓（6 間實查）
         {
@@ -113,7 +113,7 @@ window.TRIP_DATA = {
       cityId: 'zermatt',
       cityName: '策馬特 Zermatt',
       country: 'CH',
-      nights: '3 晚（3/28 – 3/31）',
+      nights: '2 晚（3/28 日 – 3/30 二）',
       urgency: '🔥 復活節＋滑雪尾季，極搶手',
       areaTip: '無車小鎮，大部分酒店提供免費電動車火車站接送（提早 email 預約）；想喺房睇日照金山必揀「Matterhorn View」房型。',
       hotels: [
@@ -128,8 +128,8 @@ window.TRIP_DATA = {
       cityId: 'chur',
       cityName: '庫爾 Chur',
       country: 'CH',
-      nights: '1 晚（3/31 – 4/01）',
-      urgency: '如保留冰河＋伯連納列車過夜',
+      nights: '1 晚（3/30 二 – 3/31 三）',
+      urgency: '配合 3/31 朝早 08:17 伯連納列車',
       areaTip: '配合第二朝 08:17 伯連納早車，住火車站步行 10 分鐘內最輕鬆。',
       hotels: [
         { id: 'h-abc', name: 'ABC Swiss Quality Hotel', tier: '近車站超方便', desc: '火車站正對面步行 1 分鐘即到，趕早車無壓力', map: 'ABC Swiss Quality Hotel Chur' },
@@ -140,9 +140,9 @@ window.TRIP_DATA = {
       cityId: 'milan',
       cityName: '米蘭 Milan',
       country: 'IT',
-      nights: '1 晚（4/01 – 4/02）',
+      nights: '2 晚（3/31 三 – 4/02 五）',
       urgency: '⏰ 12月尾–1月初鎖定免費取消房',
-      areaTip: '短留 1–2 晚兼搭火車出入，住 Milano Centrale 中央車站（西面／南面光猛安全區）最慳搬喼時間，地鐵 4 站到大教堂。',
+      areaTip: '短留 2 晚兼搭火車出入，住 Milano Centrale 中央車站（西面／南面光猛安全區）最慳搬喼時間，地鐵 4 站到大教堂。',
       hotels: [
         { id: 'h-iqmilan', name: 'iQ Hotel Milano', tier: '近車站超方便', desc: '車站行 3 分鐘，新淨安全高評分', map: 'iQ Hotel Milano' },
         { id: 'h-berna', name: 'Hotel Berna', tier: '近車站超方便', desc: '靜中帶旺，服務同早餐口碑佳', map: 'Hotel Berna Milan' },
@@ -154,7 +154,7 @@ window.TRIP_DATA = {
       cityId: 'venice',
       cityName: '威尼斯本島 Venice',
       country: 'IT',
-      nights: '3 晚（4/02 – 4/05）',
+      nights: '3 晚（4/02 五 – 4/05 一）',
       urgency: '⏰ 「零過橋」房極搶手',
       areaTip: '強烈建議住本島！最大避坑位＝避免抬大喼上落多條石橋。出 Venezia Santa Lucia 火車站，首選「零過橋」或碼頭旁酒店。',
       hotels: [
@@ -169,7 +169,7 @@ window.TRIP_DATA = {
       cityId: 'florence',
       cityName: '佛羅倫斯 Florence',
       country: 'IT',
-      nights: '2 晚（4/05 – 4/07）',
+      nights: '2 晚（4/05 一 – 4/07 三）',
       urgency: '⏰ 12月尾–1月初鎖定',
       areaTip: '住 Firenze S.M.N. 火車站至百花大教堂之間，拖行李 5 分鐘到酒店，步行去主要景點均約 10 分鐘內。',
       hotels: [
@@ -183,7 +183,7 @@ window.TRIP_DATA = {
       cityId: 'rome',
       cityName: '羅馬 Rome',
       country: 'IT',
-      nights: '3 晚（4/07 – 4/10）',
+      nights: '3 晚（4/07 三 – 4/10 六）',
       urgency: '⏰ 12月尾–1月初鎖定',
       areaTip: '避開正貼住 Termini 車站邊緣較雜小巷！首選 Via Nazionale / Repubblica / Monti 區（安全、行 10 分鐘到車站），或住萬神殿一帶（最後一日搭公價 €55 的士去機場）。',
       hotels: [
@@ -196,7 +196,7 @@ window.TRIP_DATA = {
   ],
 
   calendarAlerts: [
-    { date: '3/26（五）', title: '耶穌受難日 Good Friday', region: '🇨🇭 瑞士', detail: '山地火車、纜車及餐廳照常營業，但普通超市（Coop/Migros）可能休息或提早關門。記得 3/25（四）抵達當日買定水同零食！', day: 2 },
+    { date: '3/26（五）', title: '耶穌受難日 Good Friday', region: '🇨🇭 瑞士', detail: '山地火車、纜車及餐廳照常營業，但普通超市（Coop/Migros）可能休息或提早關門。記得 3/25（四）19:00 前喺主街 Coop 買定水、零食同食材！', day: 2 },
     { date: '3/28（日）', title: '復活節正日 ＋ 夏令時間 +1h', region: '🇪🇺 歐洲', detail: '當日凌晨 02:00 時鐘會撥快 1 小時變成 03:00（少瞓 1 小時）。當日安排做輕鬆轉移去策馬特，唔使趕早班雪山火車。', day: 4 },
     { date: '3/29（一）', title: '復活節星期一', region: '🇨🇭 策馬特', detail: '瓦萊州正值滑雪旺季，策馬特小鎮商店、纜車、餐廳均正常營業，安心上山！', day: 5 },
     { date: '4/04（日）', title: '4 月第一個星期日（免費博物館日）', region: '🇮🇹 意大利', detail: '羅馬鬥獸場、佛羅倫斯烏菲茲當日免費但人潮極誇張且不設預約。當日安排喺威尼斯跳島，完美避開！', day: 11 },
@@ -206,112 +206,138 @@ window.TRIP_DATA = {
 
   days: [
     {
-      day: 1, date: '3/25', weekday: '四', country: 'CH', city: '格林德瓦', shortCity: '格林德瓦',
-      title: '香港 → 蘇黎世 →（可選停琉森）→ 格林德瓦',
-      stay: '格林德瓦 Grindelwald（建議揀艾格峰北壁露台房）',
-      alert: '07:25 落機唔建議住蘇黎世（都要等下午 Check-in），直接搭車去格林德瓦或琉森最順！記得今日去 Coop 買定水同零食（聽日 Good Friday）。',
+      day: 1, date: '3/25', weekday: '四', country: 'CH', city: '琉森 → 格林德瓦', shortCity: '琉森＋入谷',
+      title: '香港 → 蘇黎世機場 →（順遊琉森）→ 格林德瓦（第 1 晚）',
+      stay: '格林德瓦 Grindelwald（第 1 晚｜頭 3 晚實查見「精選住宿」）',
+      alert: '落機切忌買限班次 Supersaver（怕航班 Delay 蝕飛），裝定 SBB App 開「EasyRide」配半價卡最安心！今晚必趕 19:00 前去主街 Coop 買聽日 Good Friday 補給。',
       plans: {
-        labelA: '方案 A：順遊琉森＋黃金列車',
-        labelB: '方案 B：直入格林德瓦休息',
+        labelA: '🅰️ Plan A：琉森半日遊 ＋ 黃金列車（首選）',
+        labelB: '🅱️ Plan B：太攰／大雨直入格林德瓦',
         A: [
-          { time: '07:25', title: '抵達蘇黎世機場（ZRH）', desc: '搭乘 CX 383 抵埗，辦理入境、領取行李並啟用 8 日 Swiss Travel Pass。', tags: ['交通'], map: 'Zurich Airport' },
-          { time: '上午', title: '直達火車到琉森 Lucerne（約 1h）', desc: '行李放車站 Locker，輕鬆散步卡貝爾木橋、獅子紀念碑，喺琉森湖畔食午飯。', tags: ['景點', '美食推薦'], map: 'Kapellbrücke Lucerne' },
-          { time: '下午', title: '黃金列車段入格林德瓦（約 2.5h）', desc: '搭 Luzern-Interlaken Express 欣賞湖光山色，經 Interlaken Ost 轉車入 Grindelwald。', tags: ['景觀列車'], map: 'Grindelwald Station' },
-          { time: '傍晚', title: '入住酒店 ＋ Coop 補給', desc: 'Check-in 望雪山休息，順路去 Coop 買定聽日 Good Friday 零食生果。', tags: ['避坑貼士'], map: 'Coop Supermarkt Grindelwald' }
+          { time: '07:25', title: '抵達蘇黎世機場（ZRH）＋ EasyRide 上車', desc: '入境拎行李約 45–60 分鐘（手提預放薄羽絨／頸巾，3 月尾約 3°C–10°C）。跟機場 Bahn / Railway 牌行 3 分鐘落火車站，開 SBB EasyRide 一滑即上車。', tags: ['交通', '半價卡'], map: 'Zurich Airport Railway Station' },
+          { time: '08:45 → 09:49', title: 'IR70 直達琉森 ＋ 14 號月台寄放行李', desc: '直達火車每小時一班約 1h05m（或每 15–30 分鐘經 Zürich HB 轉一次）。落車行 2 分鐘去 14 號月台附近 SBB 自助 Locker（6 小時 CHF 5–16，XL 放得落 28–30 吋大喼，可拍信用卡；滿櫃可去 Travel Centre 人工寄存）。', tags: ['交通', '避坑貼士'], map: 'Lucerne Railway Station' },
+          { time: '10:00 – 13:45', title: '琉森輕裝精華步行圈（全平路 3–4 小時）', desc: '卡貝爾木橋（Kapellbrücke）＆水塔 → 中世紀舊城壁畫街／天鵝廣場 → 垂死獅子像（Lion Monument）→ 琉森湖畔午餐＋買 Läderach 朱古力。', tags: ['景點', '美食推薦', '拍照點'], map: 'Kapellbrücke Lucerne' },
+          { time: '14:06（最遲 15:06）', title: '黃金列車（右邊位）→ BOB 分體火車入格林德瓦', desc: '搭 Luzern–Interlaken Express（逢 xx:06 開，坐面對車頭右邊窗口位睇龍疆湖＋布里恩茨湖！）→ Interlaken Ost 轉 BOB 藍黃色火車。⚠️ 超大避坑：火車半路會分體，上車前必須認住車門電子牌寫「Grindelwald」先上，勿誤上 Lauterbrunnen 車廂！約 16:40 / 17:40 抵埗。', tags: ['景觀列車', '避坑貼士'], map: 'Grindelwald Station' },
+          { time: '傍晚必做', title: 'Check-in ＋ 趕 19:00 前去主街 Coop 補給', desc: '主街 Coop（Dorfstrasse 101）19:00 關門（Terminal 分店 18:00 關），務必買定聽日 3/26 Good Friday 飲用水、生果或 Airbnb 自煮食材！', tags: ['避坑貼士'], map: 'Coop Supermarkt Grindelwald Dorfstrasse 101' }
         ],
         B: [
-          { time: '07:25', title: '抵達蘇黎世機場（ZRH）', desc: '搭乘 CX 383 抵埗，辦理入境、領取行李並啟用 8 日 Swiss Travel Pass。', tags: ['交通'], map: 'Zurich Airport' },
-          { time: '上午', title: '機場火車直入格林德瓦（約 2h45m）', desc: '喺火車上補眠，經伯恩、Interlaken Ost 轉車中午直達 Grindelwald，早啲落腳食晏休息。', tags: ['交通'], map: 'Grindelwald Station' },
-          { time: '下午', title: '格林德瓦小鎮漫步 ＋ Coop 補給', desc: '酒店放低行李後悠閒影相嘆咖啡，順路去 Coop 買定聽日 Good Friday 零食同飲用水。', tags: ['避坑貼士'], map: 'Coop Supermarkt Grindelwald' }
+          { time: '07:25', title: '抵達蘇黎世機場（ZRH）＋ EasyRide 上車', desc: '入境拎行李約 45–60 分鐘，手提預放薄羽絨，直接落機場地底火車站滑開 SBB EasyRide。', tags: ['交通', '半價卡'], map: 'Zurich Airport Railway Station' },
+          { time: '上午', title: '直入格林德瓦（約 2 小時 45 分）', desc: '跳過琉森，經 Bern、Interlaken Ost（⚠️ BOB 藍黃車認住「Grindelwald」車廂！）一路車上補眠，約 11:30–12:00 輕鬆抵埗。', tags: ['交通', '避坑貼士'], map: 'Grindelwald Station' },
+          { time: '下午', title: '小鎮午餐 ＋ Coop 買糧草 ＋ 露台望艾格峰日落', desc: '酒店／Airbnb 寄放行李食晏、去主街 Coop 買定聽日 Good Friday 食材零食，15:00 Check-in 瞓午覺倒時差，黃昏嘆雪山日落。', tags: ['美食推薦', '避坑貼士'], map: 'Coop Supermarkt Grindelwald Dorfstrasse 101' }
         ]
       }
     },
     {
       day: 2, date: '3/26', weekday: '五', country: 'CH', city: '格林德瓦', shortCity: '少女峰',
-      title: '少女峰 Jungfraujoch ＋ 瀑布小鎮',
-      stay: '格林德瓦 Grindelwald',
-      alert: 'Good Friday 公眾假期：纜車/火車/餐廳正常開，超市休息。出發前睇 Live Cam，若天氣唔好可同 Day 3 對調！',
-      items: [
-        { time: '上午', title: '艾格快線纜車 Eiger Express → 少女峰', desc: '喺 Grindelwald Terminal 搭纜車 15 分鐘直達艾格冰川站，轉少女峰齒軌火車登上歐洲之巔（3,454m）：斯芬克斯觀景台、阿萊奇冰川、冰宮。', tags: ['景點', 'Swiss Pass 75折'], map: 'Grindelwald Terminal' },
-        { time: '下午', title: '經溫根 Wengen 落勞特布龍嫩瀑布小鎮', desc: '落山走另一條路線經無車小鎮 Wengen 落 Lauterbrunnen，睇施陶河瀑布（Staubbach Falls）同童話山谷，再搭火車返格林德瓦。', tags: ['景點', '拍照點'], map: 'Lauterbrunnen Switzerland' }
-      ]
+      title: '少女峰 Jungfraujoch ＋ 瀑布小鎮（第 2 晚）',
+      stay: '格林德瓦 Grindelwald（第 2 晚）',
+      alert: '朝早起身先睇 Jungfraujoch Live Cam！Good Friday 山地火車、纜車、餐廳全照常開，如山頂大霧即切換 Plan B 同 Day 3 對調，零改票損失！',
+      plans: {
+        labelA: '🅰️ Plan A：好天首選（少女峰＋瀑布小鎮）',
+        labelB: '🅱️ Plan B：大霧／落雪備案（對調先玩湖區）',
+        A: [
+          { time: '上午', title: '艾格快線纜車 → 少女峰歐洲之巔（3,454m）', desc: '喺 Grindelwald Terminal 搭 Eiger Express 15 分鐘直上艾格冰川站，轉少女峰齒軌火車登頂（半價卡來回 CHF 100.40；復活節旺季建議早 1–2 日視天氣加購 CHF 10 訂座）。遊覽斯芬克斯觀景台、阿萊奇冰川、冰宮。', tags: ['景點', '半價卡 5 折'], map: 'Grindelwald Terminal' },
+          { time: '下午', title: '經溫根 Wengen 落勞特布龍嫩瀑布山谷', desc: '落山改行另一邊風景線經無車小鎮 Wengen 落 Lauterbrunnen，影施陶河瀑布（Staubbach Falls）與童話山谷，再搭 BOB 火車返 Grindelwald。', tags: ['景點', '拍照點'], map: 'Lauterbrunnen Switzerland' }
+        ],
+        B: [
+          { time: '上午', title: '勞特布龍嫩瀑布山谷漫步', desc: '唔好霧中勉強上少女峰！改去海拔較低嘅 Lauterbrunnen 瀑布山谷散步影相。', tags: ['景點', '避坑貼士'], map: 'Lauterbrunnen Switzerland' },
+          { time: '下午', title: '布里恩茨湖 ＋ Iseltwald 打卡飲咖啡', desc: '落 Interlaken Ost 遊布里恩茨湖（Lake Brienz）同《愛的迫降》打卡碼頭 Iseltwald 嘆咖啡，留返 Day 3 搏好天再衝少女峰！', tags: ['拍照點', '美食推薦'], map: 'Iseltwald Pier Switzerland' }
+        ]
+      }
     },
     {
-      day: 3, date: '3/27', weekday: '六', country: 'CH', city: '格林德瓦', shortCity: 'First 湖區',
-      title: 'Grindelwald First 費斯特 ＋ 布里恩茨湖區',
-      stay: '格林德瓦 Grindelwald',
-      items: [
-        { time: '上午', title: 'First 費斯特（2,168m）懸崖天空步道', desc: '由格林德瓦中心搭纜車上山（Pass 半價），行 First Cliff Walk 睇雪山群峰，視 3 月尾積雪開放情況可玩 First Flyer 飛索或雪地健行。', tags: ['景點', 'Swiss Pass 半價'], map: 'Firstbahn Grindelwald' },
-        { time: '下午', title: '布里恩茨湖 Lake Brienz / Iseltwald', desc: '搭火車到 Interlaken Ost，時間充裕可搭遊船或巴士遊布里恩茨湖，或去《愛的迫降》打卡小鎮 Iseltwald 散步。', tags: ['拍照點'], map: 'Iseltwald Pier Switzerland' }
-      ]
+      day: 3, date: '3/27', weekday: '六', country: 'CH', city: '格林德瓦', shortCity: 'First / 備案',
+      title: 'Grindelwald First 費斯特 ＋ 布里恩茨湖區（第 3 晚）',
+      stay: '格林德瓦 Grindelwald（第 3 晚）',
+      plans: {
+        labelA: '🅰️ Plan A：已上少女峰（First＋湖區慢遊）',
+        labelB: '🅱️ Plan B：補上少女峰 / 伯恩古城雨備',
+        A: [
+          { time: '上午', title: 'First 費斯特（2,168m）懸崖天空步道', desc: '由格林德瓦主街搭纜車上山（半價卡來回約 CHF 36），行 First Cliff Walk 望雪山群峰（3 月尾仍有積雪，可按開放玩 First Flyer 飛索或往 Bachalpsee 方向雪地打卡）。', tags: ['景點', '半價卡 5 折'], map: 'Firstbahn Grindelwald' },
+          { time: '下午', title: '布里恩茨湖 Lake Brienz ＋ Iseltwald', desc: '搭火車到 Interlaken Ost，搭遊船或巴士遊布里恩茨湖同 Iseltwald 散步，傍晚返格林德瓦食瑞士晚餐（或買食材返 Airbnb 自煮）。', tags: ['拍照點', '美食推薦'], map: 'Iseltwald Pier Switzerland' }
+        ],
+        B: [
+          { time: '情況 1（Day 2 未上少女峰）', title: '天清即補上少女峰 Jungfraujoch', desc: '朝早睇 Live Cam 天清即搭艾格快線上少女峰，下午視時間補行 First 懸崖步道或瀑布小鎮！', tags: ['景點', '半價卡 5 折'], map: 'Grindelwald Terminal' },
+          { time: '情況 2（連日大風雪）', title: '世界遺產古城「伯恩 Bern」半日遊（1h40m）', desc: '全城舊街有 6 公里長有蓋拱廊完全唔怕落雨落雪！行鐘樓（Zytglogge）、玫瑰園、熊公園、掃手信，夜晚返格林德瓦。', tags: ['景點', '避坑貼士'], map: 'Zytglogge Bern Switzerland' }
+        ]
+      }
     },
     {
       day: 4, date: '3/28', weekday: '日', country: 'CH', city: '策馬特', shortCity: '轉去策馬特',
       title: '格林德瓦 → 策馬特（無車雪山小鎮）',
-      stay: '策馬特 Zermatt',
+      stay: '策馬特 Zermatt（第 1 晚｜共 2 晚）',
       alert: '復活節正日 ＋ 夏令時間開始！今日凌晨 02:00 撥快變 03:00（少瞓 1 小時），記得確認手機時間已自動更新。',
       items: [
-        { time: '上午', title: '雪山鐵道轉移至策馬特（約 3h10m）', desc: '路線：Grindelwald → Interlaken Ost → Spiez → Visp → Zermatt。Visp 轉乘馬特洪峰哥達鐵路沿途峽谷風景好靚。', tags: ['交通'], map: 'Zermatt Railway Station' },
+        { time: '上午', title: '雪山鐵道轉移至策馬特（約 3h10m）', desc: '路線：Grindelwald → Interlaken Ost → Spiez → Visp → Zermatt。Visp 轉乘馬特洪峰哥達鐵路沿途峽谷風景好靚。', tags: ['交通', '半價卡'], map: 'Zermatt Railway Station' },
         { time: '下午', title: '班霍夫大街 ＋ 教堂橋影馬特洪峰', desc: '抵達無車小鎮（預約酒店免費電動車接送），漫步 Bahnhofstrasse，去教堂橋（Kirchbrücke）影經典馬特洪峰角度。', tags: ['拍照點'], map: 'Kirchbrücke Zermatt' },
         { time: '晚上', title: '瑞士芝士火鍋 / 黑面羊料理', desc: '強烈建議提前訂枱，推薦 Whymper-Stube（芝士火鍋）或 Restaurant Julen（黑面羊）。', tags: ['美食推薦', '需提早預約'], map: 'Whymper-Stube Zermatt' }
       ]
     },
     {
       day: 5, date: '3/29', weekday: '一', country: 'CH', city: '策馬特', shortCity: 'Gornergrat',
-      title: 'Gornergrat 葛內拉特觀景台',
-      stay: '策馬特 Zermatt',
+      title: 'Gornergrat 觀景台 ＋ Sunnegga 景觀午餐',
+      stay: '策馬特 Zermatt（第 2 晚）',
       alert: '復活節星期一：瓦萊州滑雪旺季，商店、纜車、餐廳全數正常營業。',
       items: [
         { time: '清晨', title: '追馬特洪峰「黃金日出」（日照金山）', desc: '早起去教堂橋或酒店露台碰運氣睇金色晨光照落馬特洪峰山頂！', tags: ['拍照點'], map: 'Kirchbrücke Zermatt' },
-        { time: '上午', title: 'Gornergrat 百年齒軌火車（3,089m）', desc: '記得坐火車「右邊」窗口位！360 度近距離睇馬特洪峰同冰川群，去 3100 Kulmhotel 飲杯熱朱古力。', tags: ['景點', 'Swiss Pass 半價'], map: 'Gornergrat Bahn Zermatt' },
-        { time: '下午', title: '雪地散步 ＋ 馬特洪峰博物館 ＋ 買朱古力', desc: '如雪道開放可由 Rotenboden 輕鬆行去 Riffelberg；落返小鎮逛 Matterhorn Museum（Pass 免費）同掃 Läderach 手信。', tags: ['景點'], map: 'Matterhorn Museum Zermatlantis' }
+        { time: '上午', title: 'Gornergrat 百年齒軌火車（3,089m）', desc: '記得坐火車「右邊」窗口位！360 度近距離睇馬特洪峰同冰川群，去 3100 Kulmhotel 飲杯熱朱古力。', tags: ['景點', '半價卡 5 折'], map: 'Gornergrat Bahn Zermatt' },
+        { time: '中午／下午', title: 'Sunnegga → Findeln 雪山景觀午餐 / 博物館', desc: '可搭地下纜車去 Sunnegga 散步至 Findeln 景觀餐廳（Chez Vrony 或 Findlerhof，務必提早訂位！）望馬特洪峰嘆午餐，或逛 Matterhorn Museum 同買 Läderach 朱古力。', tags: ['美食推薦', '需提早預約'], map: 'Chez Vrony Zermatt' }
       ]
     },
     {
-      day: 6, date: '3/30', weekday: '二', country: 'CH', city: '策馬特', shortCity: '冰川天堂',
-      title: '馬特洪峰冰川天堂 ＋ 雪山景觀午餐',
-      stay: '策馬特 Zermatt',
+      day: 6, date: '3/30', weekday: '二', country: 'CH', city: '策馬特 → 庫爾', shortCity: '冰川天堂→庫爾',
+      title: '馬特洪峰冰川天堂（上晝）→ SBB 普通快車去庫爾',
+      stay: '庫爾 Chur（1 晚，車站步行 5–10 分鐘內）',
+      alert: '唔搭冰河列車慳返訂位費同 1 晚貴酒店，朝早仲多出半日做天氣保險！3/30 長途車票可於 2027 年 1 月上 SBB 搶 Supersaver / Saver Day Pass。',
       items: [
-        { time: '上午', title: '馬特洪峰冰川天堂（3,883m）', desc: '搭纜車登上歐洲最高纜車站（Pass 半價），行冰川宮殿，天朗氣清甚至望到意大利阿爾卑斯山群峰！', tags: ['景點', 'Swiss Pass 半價'], map: 'Matterhorn Glacier Paradise' },
-        { time: '中午／下午', title: 'Sunnegga → Findeln 雪山景觀餐廳午餐', desc: '轉搭地下纜車上 Sunnegga，散步至 Findeln 景觀餐廳（Chez Vrony 或 Findlerhof，務必提早訂位！）望住馬特洪峰嘆二人午餐。', tags: ['美食推薦', '需提早預約'], map: 'Chez Vrony Zermatt' }
+        { time: '上午', title: '馬特洪峰冰川天堂（3,883m）或補影馬特洪峰', desc: '因為唔使趕早班冰河列車，朝早有足半日搭纜車上歐洲最高纜車站睇冰川宮殿（或作為 3/29 天氣後備日補上 Gornergrat！）。', tags: ['景點', '半價卡 5 折'], map: 'Matterhorn Glacier Paradise' },
+        { time: '13:37 – 18:22', title: 'SBB 普通快車前往庫爾 Chur（4h45m，免訂位費）', desc: '食完午飯出發，經 Visp、蘇黎世 HB 輕鬆轉車抵達瑞士最古老城市 Chur，完全唔使搶全景車訂位。', tags: ['交通', '半價卡'], map: 'Chur Railway Station' },
+        { time: '晚上', title: '庫爾舊城區晚餐休息', desc: '入住車站旁酒店，喺無車舊城區食地道瑞士菜早啲休息，準備聽朝 08:17 搭伯連納列車！', tags: ['美食推薦'], map: 'Altstadt Chur Switzerland' }
       ]
     },
     {
-      day: 7, date: '3/31', weekday: '三', country: 'CH', city: '庫爾', shortCity: '冰河列車',
-      title: '冰河列車 Glacier Express（策馬特 → 庫爾）',
-      stay: '庫爾 Chur（揀火車站步行 10 分鐘內酒店）',
-      alert: '3/31 冰河列車訂位於出發前 93 日（2026/12/28）開賣！',
-      items: [
-        { time: '08:52 – 14:26', title: '冰河列車 PE 902（5 小時 35 分）', desc: '全景天窗直跨 Oberalp Pass 歐伯阿爾卑山口（2,033m）與瑞士大峽谷 Rhine Gorge！強烈建議預訂車上 3 道菜熱午餐配紅酒。', tags: ['景觀列車', '需提早預約'], map: 'Chur Railway Station' },
-        { time: '下午', title: '漫步瑞士最古老古城庫爾 Chur', desc: '行無車舊城區、聖瑪爾定教堂（St. Martinskirche），嘆杯咖啡早啲休息，準備聽朝早班伯連納列車。', tags: ['景點'], map: 'Altstadt Chur Switzerland' }
-      ]
-    },
-    {
-      day: 8, date: '4/01', weekday: '四', country: 'CH', city: '庫爾 → 米蘭', shortCity: '伯連納列車',
+      day: 7, date: '3/31', weekday: '三', country: 'CH', city: '庫爾 → 米蘭', shortCity: '伯連納列車',
       title: '伯連納列車 Bernina Express 跨國入意大利（庫爾 → Tirano → 米蘭）',
-      stay: '米蘭 Milan',
-      alert: '今日係 8 日 Swiss Travel Pass 最後一日，一路包到意大利邊境 Tirano！伯連納訂位現已開放。',
+      stay: '米蘭 Milan（第 1 晚｜共 2 晚）',
+      alert: '3/31 伯連納列車 PE 951 訂位現已開賣（冬季約 CHF 40/人）！記得揀「右邊窗口位」！',
       items: [
-        { time: '08:17 – 12:49', title: '伯連納景觀列車 PE 951（4 小時 32 分）', desc: 'UNESCO 世界遺產鐵路！必睇：1. 蘭德瓦薩高架橋（Landwasser Viaduct）、2. 伯連納山口與結冰白湖、3. 布魯西奧 360° 螺旋高架橋，1 小時由冰天雪地直落棕櫚樹小鎮 Tirano！', tags: ['景觀列車', '需提早預約'], map: 'Landwasser Viaduct' },
+        { time: '08:17 – 12:50', title: '伯連納景觀列車 PE 951（4 小時 33 分）', desc: 'UNESCO 世界遺產鐵路！必睇：1. 蘭德瓦薩高架橋（Landwasser Viaduct）、2. 伯連納山口（2,253m）與結冰白湖、3. 布魯西奧 360° 螺旋高架橋，一小時由冰天雪地直落棕櫚樹小鎮 Tirano！', tags: ['景觀列車', '需提早預約'], map: 'Landwasser Viaduct' },
         { time: '12:50 – 14:00', title: 'Tirano 意式午餐 ＋ 第一杯 Espresso / Gelato', desc: '喺火車站旁餐廳試地道 Valtellina 蕎麥麵（Pizzoccheri），正式開啟意大利美食之旅！', tags: ['美食推薦'], map: 'Tirano Station Italy' },
-        { time: '14:08 – 16:40', title: 'Trenord RE8 區域快車直達米蘭', desc: '直達唔使轉車（約 €12–13），沿途經過科莫湖東岸，抵達 Milano Centrale。', tags: ['交通'], map: 'Milano Centrale' },
-        { time: '傍晚', title: '米蘭大教堂廣場亮燈 ＋ 迴廊 ＋ Aperitivo', desc: '睇黃昏與入夜亮燈嘅米蘭大教堂、行艾曼紐二世迴廊，體驗米蘭特色餐前酒 Aperitivo ＋ 晚餐。', tags: ['景點', '美食推薦'], map: 'Piazza del Duomo Milan' }
+        { time: '14:08 – 16:40', title: 'Trenord RE8 區域快車直達米蘭（2h32m）', desc: '直達唔使轉車（約 €12–13），沿途經過科莫湖東岸，抵達 Milano Centrale。', tags: ['交通'], map: 'Milano Centrale' },
+        { time: '傍晚', title: '米蘭大教堂亮燈 ＋ 艾曼紐迴廊 ＋ Aperitivo', desc: '睇黃昏與入夜亮燈嘅米蘭大教堂、行 Galleria Vittorio Emanuele II，夜晚體驗米蘭特色餐前酒 Aperitivo ＋ 晚餐。', tags: ['景點', '美食推薦'], map: 'Piazza del Duomo Milan' }
       ]
+    },
+    {
+      day: 8, date: '4/01', weekday: '四', country: 'IT', city: '米蘭', shortCity: '米蘭完整日',
+      title: '米蘭完整一日：大教堂登頂 ＋《最後的晚餐》／購物或科莫湖',
+      stay: '米蘭 Milan（第 2 晚）',
+      alert: '如想去《最後的晚餐》（4/01 場次），2027 1–4 月飛已於 2026/12/10 開賣（€25 實名／€35 英文導賞團配額），記得即刻睇！',
+      plans: {
+        labelA: '🅰️ 主線：大教堂登頂 ＋ 市區藝術購物',
+        labelB: '🅱️ 備選：上午大教堂 ＋ 科莫湖半日遊',
+        A: [
+          { time: '上午', title: '米蘭大教堂登頂 ＋《最後的晚餐》', desc: '參觀 Duomo Terraces 近距離睇哥德式尖塔雕刻；如有搶到票，安排今日欣賞達文西《最後的晚餐》（Cenacolo Vinciano）。', tags: ['景點', '需提早預約'], map: 'Duomo di Milano' },
+          { time: '下午', title: '布雷拉文青區 Brera ＋ 斯福爾扎古堡 ＋ 時尚購物', desc: '漫步 Brera 藝術街區、Castello Sforzesco，或者喺蒙特拿破崙大街／迴廊輕鬆 Shopping、嘆意式下午茶。', tags: ['景點', '美食推薦'], map: 'Brera District Milan' }
+        ],
+        B: [
+          { time: '上午', title: '米蘭大教堂登頂 Duomo Terraces', desc: '朝早人少最啱上天台影尖塔細節，落返地面飲杯正宗意式咖啡。', tags: ['景點', '需提早預約'], map: 'Duomo di Milano' },
+          { time: '下午', title: '科莫湖 Lake Como 輕鬆半日遊（火車 40 分鐘）', desc: '對購物興趣一般可由米蘭搭火車輕鬆去 Como 湖畔散步坐船，傍晚返米蘭食晚餐！', tags: ['景點', '拍照點'], map: 'Lake Como Italy' }
+        ]
+      }
     },
     {
       day: 9, date: '4/02', weekday: '五', country: 'IT', city: '米蘭 → 威尼斯', shortCity: '去威尼斯',
-      title: '米蘭精華 → 高鐵去威尼斯',
-      stay: '威尼斯本島 Venice（首選「零過橋」酒店）',
+      title: '米蘭 → 高鐵去威尼斯（水都日落）',
+      stay: '威尼斯本島 Venice（第 1 晚｜共 3 晚，首選「零過橋」酒店）',
       items: [
-        { time: '上午', title: '米蘭大教堂登頂 Duomo Terraces', desc: '近距離欣賞哥德式尖塔雕刻（如想去《最後的晚餐》，2027 1–4 月飛已於 12/10 開賣，€25 實名制或 €35 導賞團配額）。', tags: ['景點', '需提早預約'], map: 'Duomo di Milano' },
-        { time: '中午／下午', title: '高鐵直達威尼斯聖露西亞車站（2h27m）', desc: '搭 Frecciarossa / Italo 直達 Venezia Santa Lucia，一出火車站門就見到威尼斯大運河！', tags: ['交通'], map: 'Venezia Santa Lucia' },
-        { time: '傍晚', title: '入住本島酒店 ＋ 里阿爾托橋日落 ＋ 墨魚麵', desc: '啟用 ACTV 水上巴士證，去 Rialto Bridge 睇日落，晚上運河旁食墨魚麵與海鮮晚餐。', tags: ['拍照點', '美食推薦'], map: 'Rialto Bridge Venice' }
+        { time: '上午', title: '悠閒早餐 → 高鐵直達威尼斯（2h27m）', desc: '由 Milano Centrale 搭 Frecciarossa / Italo 直達 Venezia Santa Lucia，一出火車站門就見到威尼斯大運河！', tags: ['交通'], map: 'Venezia Santa Lucia' },
+        { time: '傍晚', title: '入住本島酒店 ＋ 里阿爾托橋日落 ＋ 墨魚麵', desc: '放低行李輕鬆行 Rialto Bridge 睇日落，晚上喺運河旁食墨魚麵與海鮮晚餐。', tags: ['拍照點', '美食推薦'], map: 'Rialto Bridge Venice' }
       ]
     },
     {
       day: 10, date: '4/03', weekday: '六', country: 'IT', city: '威尼斯', shortCity: '威尼斯本島',
       title: '威尼斯本島經典 ＋ 貢多拉',
-      stay: '威尼斯本島 Venice',
+      stay: '威尼斯本島 Venice（第 2 晚）',
       items: [
         { time: '上午', title: '聖馬可廣場 ＋ 大教堂 ＋ 總督宮 ＋ 歎息橋', desc: '聖馬可大教堂記得提早網上預約免排長龍，連遊總督宮（Doge\'s Palace）與歎息橋。', tags: ['景點', '需提早預約'], map: 'Piazza San Marco Venice' },
         { time: '下午', title: '經典貢多拉 ＋ 沉船書店 ＋ 弗洛里安咖啡館', desc: '搭 Gondola 穿梭小運河（公價約 €90/船 30 分鐘，黃昏前光線最靚）、去 Libreria Acqua Alta 打卡、喺百年 Caffè Florian 嘆下午茶。', tags: ['景點', '拍照點'], map: 'Libreria Acqua Alta Venice' },
@@ -321,7 +347,7 @@ window.TRIP_DATA = {
     {
       day: 11, date: '4/04', weekday: '日', country: 'IT', city: '威尼斯', shortCity: '彩色島跳島',
       title: '威尼斯跳島：玻璃島 ＋ 彩色島',
-      stay: '威尼斯本島 Venice',
+      stay: '威尼斯本島 Venice（第 3 晚）',
       alert: '今日係意大利 4 月免費博物館日，羅馬/佛羅倫斯逼爆，安排喺威尼斯跳島完美避坑！',
       items: [
         { time: '上午', title: '玻璃島 Murano → 彩色島 Burano', desc: '搭水上巴士先去 Murano 睇吹玻璃工藝，再轉船去七彩繽紛嘅 Burano 狂影二人合照，喺島上食海鮮燴飯午餐！', tags: ['景點', '拍照點', '美食推薦'], map: 'Burano Island Venice' },
@@ -331,7 +357,7 @@ window.TRIP_DATA = {
     {
       day: 12, date: '4/05', weekday: '一', country: 'IT', city: '佛羅倫斯', shortCity: '佛羅倫斯',
       title: '威尼斯 → 佛羅倫斯（文藝復興古城＋日落）',
-      stay: '佛羅倫斯 Florence（S.M.N. 車站至百花大教堂之間）',
+      stay: '佛羅倫斯 Florence（第 1 晚｜共 2 晚）',
       alert: '今日星期一烏菲茲／學院美術館休館，安排行戶外古城睇日落，聽日（4/06）先入館！',
       items: [
         { time: '上午', title: '威尼斯清晨散步 → 高鐵去佛羅倫斯（2h15m）', desc: '享受威尼斯最後一個無遊客早晨，約 10:30–11:30 搭高鐵直達 Firenze S.M.N.。', tags: ['交通'], map: 'Firenze Santa Maria Novella' },
@@ -343,7 +369,7 @@ window.TRIP_DATA = {
     {
       day: 13, date: '4/06', weekday: '二', country: 'IT', city: '佛羅倫斯', shortCity: '藝術 / 托斯卡納',
       title: '佛羅倫斯深度藝術與美食（可選比薩／托斯卡納）',
-      stay: '佛羅倫斯 Florence',
+      stay: '佛羅倫斯 Florence（第 2 晚）',
       plans: {
         labelA: '主線：佛羅倫斯藝術與香氛',
         labelB: '備選：比薩斜塔 / 托斯卡納',
@@ -361,7 +387,7 @@ window.TRIP_DATA = {
     {
       day: 14, date: '4/07', weekday: '三', country: 'IT', city: '羅馬', shortCity: '羅馬市中心',
       title: '佛羅倫斯 → 羅馬（經典市中心漫步）',
-      stay: '羅馬 Rome（Via Nazionale / Monti / 萬神殿一帶）',
+      stay: '羅馬 Rome（第 1 晚｜共 3 晚）',
       alert: '今日星期三係梵蒂岡教宗公開接見（聖伯多祿大殿早上不開），安排今日先逛羅馬市中心，4/09（五）去梵蒂岡！',
       items: [
         { time: '上午', title: '早班高鐵直達羅馬（1h35m）', desc: '由 Firenze S.M.N. 搭早車約 10:50 到達 Roma Termini，酒店寄放行李。', tags: ['交通'], map: 'Roma Termini' },
@@ -372,7 +398,7 @@ window.TRIP_DATA = {
     {
       day: 15, date: '4/08', weekday: '四', country: 'IT', city: '羅馬', shortCity: '鬥獸場古蹟',
       title: '羅馬古蹟日：鬥獸場 ＋ 古羅馬廣場 ＋ Trastevere',
-      stay: '羅馬 Rome',
+      stay: '羅馬 Rome（第 2 晚）',
       items: [
         { time: '上午', title: '羅馬鬥獸場 ＋ 古羅馬廣場 ＋ 帕拉蒂尼山', desc: '建議預約 09:00 場次（嚴格提前 30 日即 2027/3/9 準時搶飛！可搶 Arena 競技場地板票），護照英文名必須一致。', tags: ['景點', '需提早預約'], map: 'Colosseum Rome' },
         { time: '下午', title: '威尼斯廣場 ＋ 卡比托利歐廣場 ＋ 真理之口', desc: '感受古羅馬帝國氣勢，順路去真理之口（Bocca della Verità）打卡。', tags: ['景點'], map: 'Piazza Venezia Rome' },
@@ -382,7 +408,7 @@ window.TRIP_DATA = {
     {
       day: 16, date: '4/09', weekday: '五', country: 'IT', city: '羅馬', shortCity: '梵蒂岡掃貨',
       title: '梵蒂岡深度遊 ＋ 最後購物',
-      stay: '羅馬 Rome',
+      stay: '羅馬 Rome（第 3 晚）',
       alert: '梵蒂岡 2027/01/01 起加價至 €27（€22＋€5 網上費）並全面強制實名制，記得 2027 年 2 月初搶票！',
       items: [
         { time: '上午', title: '梵蒂岡博物館 → 西斯汀禮拜堂 → 聖伯多祿大殿', desc: '提前 60 日搶門票！睇拉斐爾房間、地圖廊、《創世紀》壁畫，仲可以登頂聖伯多祿大殿俯瞰鎖匙孔形廣場全景！', tags: ['景點', '需提早預約'], map: 'Vatican Museums' },
@@ -403,54 +429,43 @@ window.TRIP_DATA = {
   ],
 
   defaultChecklist: [
-    { id: 'hotels-ch', urgency: '🔥 即刻（12月中）', level: 'urgent', title: '瑞士酒店（格林德瓦、策馬特）— 先訂免費取消房', note: '3/26–3/29 撞正 2027 復活節長假期＋滑雪尾季，艾格峰／馬特洪峰景觀房極搶手！', url: '' },
-    { id: 'last-supper', urgency: '🔥 即刻（12/10 已開賣！）', level: 'urgent', title: '米蘭《最後的晚餐》（如要去）', note: '2027 1–4 月已開賣！成人 €25（實名不可改名）；如普通票滿可查官網「英文導賞團 €35」獨立配額', url: 'https://www.lastsupper.shop/en/', urlLabel: 'lastsupper.shop' },
-    { id: 'bernina-train', urgency: '🔥 即刻（已開放）', level: 'urgent', title: '伯連納列車（Bernina Express）訂位（4/01）', note: 'Chur 出發冬季訂位費約 CHF 40／人（若改搭普通紅火車則免訂位）', url: 'https://www.rhb.ch/en/panoramic-journeys/bernina-express/', urlLabel: 'RhB 官網' },
-    { id: 'glacier-train', urgency: '⏰ 12月尾準時搶（93日前）', level: 'urgent', title: '冰河列車（Glacier Express）訂位', note: '3/30 搭 → 12/27 開賣；3/31 搭 → 12/28 開賣！訂位費約 CHF 49／人，聖誕後準時搶全景車廂位', url: 'https://glacierexpress.ch/en/book-now', urlLabel: 'Glacier Express 官網' },
-    { id: 'hotels-it', urgency: '⏰ 12月尾–1月初', level: 'soon', title: '意大利四城酒店（米蘭、威尼斯本島、佛羅倫斯、羅馬）', note: '建議鎖定免費取消房；4 月頭為歐洲春假旺季，威尼斯本島「零過橋」酒店最搶手', url: '' },
-    { id: 'italy-trains', urgency: '🗓️ 2027 年 1 月', level: 'soon', title: '意大利 3 段高鐵早鳥票', note: 'Milan→Venice、Venice→Florence、Florence→Rome（Super Economy / Low Cost 每程約 €19–€39）', url: 'https://www.trenitalia.com', url2: 'https://www.italotreno.com', urlLabel: 'Trenitalia', url2Label: 'Italo' },
+    { id: 'hotels-ch', urgency: '🔥 即刻（12月中）', level: 'urgent', title: '瑞士酒店（格林德瓦 3/25–28、策馬特 3/28–30、庫爾 3/30–31）', note: '而家即刻訂免費取消房！3/26–3/29 撞正 2027 復活節長假期＋滑雪尾季，艾格峰／馬特洪峰景觀房極搶手', url: '' },
+    { id: 'bernina-train', urgency: '🔥 即刻（現已開賣！）', level: 'urgent', title: '伯連納列車（3/31 PE 951｜08:17 Chur → Tirano）訂位', note: '冬季訂位費約 CHF 40／人，記得揀「右邊窗口位」！（若改搭 RhB 普通紅火車則免訂位）', url: 'https://www.rhb.ch/en/panoramic-journeys/bernina-express/', urlLabel: 'RhB 官網' },
+    { id: 'last-supper', urgency: '🔥 即刻（12/10 已開賣！）', level: 'urgent', title: '米蘭《最後的晚餐》（4/01 場次，如要去）', note: '2027 1–4 月已開賣！成人 €25（實名不可改名）；如普通票滿可查官網「英文導賞團 €35」獨立配額', url: 'https://www.lastsupper.shop/en/', urlLabel: 'lastsupper.shop' },
+    { id: 'hotels-it', urgency: '⏰ 12月尾–1月初', level: 'soon', title: '意大利四城酒店（米蘭 3/31–4/02、威尼斯 4/02–05、佛羅倫斯 4/05–07、羅馬 4/07–10）', note: '建議鎖定免費取消房；4 月頭為歐洲春假旺季，威尼斯本島「零過橋」酒店最搶手', url: '' },
+    { id: 'italy-trains', urgency: '🗓️ 2027 年 1 月', level: 'soon', title: '意大利高鐵早鳥票 ＋ SBB 長途早鳥票（3/30 策馬特→庫爾）', note: '意鐵 3 段每程 €19–€39；SBB 可搶半價卡 Supersaver 或 Saver Day Pass（低至 CHF 29–39）', url: 'https://www.trenitalia.com', url2: 'https://www.sbb.ch', urlLabel: 'Trenitalia', url2Label: 'SBB 官網' },
     { id: 'vatican', urgency: '🗓️ 2027 年 2 月初（60日前）', level: 'mid', title: '梵蒂岡博物館門票（4/09）', note: '2027/01/01 起加價至 €27（€22＋€5 網上費），全面強制實名制，須與護照英文完全一致', url: 'https://tickets.museivaticani.va', urlLabel: '梵蒂岡官網' },
     { id: 'florence-art', urgency: '🗓️ 2027 年 2 月（45–60日前）', level: 'mid', title: '佛羅倫斯百花大教堂登頂 ／ 烏菲茲美術館（4/06）', note: '百花大教堂圓頂登頂票極快爆滿', url: 'https://tickets.duomo.firenze.it', urlLabel: 'Duomo 官網' },
     { id: 'colosseum', urgency: '⏰ 2027 年 3 月 9 日準時（30日前）', level: 'urgent', title: '羅馬鬥獸場門票（4/08 09:00 場次）', note: '嚴格提前 30 日羅馬時間放票即秒殺！可搶 Arena 競技場地板票，護照姓名必須一致', url: 'https://ticketing.colosseo.it', urlLabel: '鬥獸場官網' },
-    { id: 'swiss-peaks', urgency: '🌤 出發前幾日／視天氣', level: 'later', title: '瑞士 Pass／半價卡／雪山纜車 & 萬神殿門票', note: '雪山飛睇 Live Cam 天氣先買；少女峰復活節旺季可考慮加 CHF 10 訂座；萬神殿提前 2–4 星期網購', url: 'https://www.sbb.ch', urlLabel: 'SBB 官網' }
+    { id: 'swiss-peaks', urgency: '🌤 出發前幾日／視天氣', level: 'later', title: '瑞士半價卡（CHF 150／人）＋ 雪山纜車票 & 萬神殿', note: '出發前買定電子版半價卡＋設定 SBB EasyRide；少女峰復活節旺季可早 1–2 日視天氣加購 CHF 10 訂座', url: 'https://www.sbb.ch', urlLabel: 'SBB 官網' }
   ],
 
   tuningDecisions: [
     {
-      id: 'opt-day1',
-      title: 'Day 1 落機安排（已討論建議）',
-      desc: '07:25 落機住蘇黎世都要等 14:00–15:00 Check-in，唔建議住蘇黎世；直達格林德瓦車上補眠最順，真係怕攰揀琉森（1h）遠勝蘇黎世。',
+      id: 'opt-it-nights',
+      title: '意大利 10 晚晚數分配',
+      desc: '目前係米蘭 2 晚 → 威尼斯 3 晚 → 佛羅倫斯 2 晚 → 羅馬 3 晚，最完美避開 4/04 免費日、4/05 休館日、4/07 教宗接見。',
       options: [
-        { val: 'A', label: '直達格林德瓦（2h45m 車上補眠，最順）' },
-        { val: 'B', label: '折衷先住琉森 Lucerne 1 晚（機場直達 1h）' }
+        { val: 'A', label: '維持米蘭 2 晚（4/01 完整一日行米蘭／科莫湖）' },
+        { val: 'B', label: '米蘭減至 1 晚 → 多 1 晚俾佛羅倫斯或羅馬' }
       ]
     },
     {
-      id: 'opt-ch-days',
-      title: '瑞士日數與景觀列車（12/13 新探討）',
-      desc: '比較維持瑞士 7 晚（8日 Pass 用盡），抑或縮減至瑞士 6 晚＋意大利 10 晚（米蘭加至 2 晚或省去庫爾少搬 1 次酒店）。',
+      id: 'opt-bernina-car',
+      title: '3/31 伯連納列車車廂選擇',
+      desc: '兩款都係同一條世界遺產靚景路線，全景車儀式感最強；普通紅火車可拉低車窗無反光影相兼免訂位費。',
       options: [
-        { val: 'A', label: '原版：瑞士 7 晚（格3+策3+庫1）＋意大利 9 晚' },
-        { val: 'B', label: '瑞士 6 晚保留雙景觀列車 → 3/31 早入米蘭住 2 晚' },
-        { val: 'C', label: '瑞士 6 晚唔搭景觀列車（格3+策3，直落米蘭 3.5h）' }
+        { val: 'A', label: '08:17 PE 951 全景觀列車（訂位 CHF 40/人，右邊位）' },
+        { val: 'B', label: 'RhB 普通紅火車（免訂位費，可開窗影相）' }
       ]
     },
     {
-      id: 'opt-chur',
-      title: '景觀列車過夜接駁點',
-      desc: '住庫爾搭 08:17 伯連納全景車最順又抵住；住聖莫里茨打卡更有渡假感，第二朝搭 RhB 普通紅火車可拉低車窗影相兼免訂位費。',
+      id: 'opt-day1-lucerne',
+      title: 'Day 1 落機順遊琉森彈性',
+      desc: '因用 SBB EasyRide 唔限班次，出發當朝 07:25 落機先視乎精神同天氣決定，完全唔影響已訂格林德瓦住宿！',
       options: [
-        { val: 'A', label: '住庫爾 Chur 1 晚（初稿）' },
-        { val: 'B', label: '住聖莫里茨 St. Moritz 1 晚＋紅火車' }
-      ]
-    },
-    {
-      id: 'opt-florence',
-      title: '意大利節奏：保留佛羅倫斯？',
-      desc: '刪去佛羅倫斯可少轉 1 次酒店，將 2 晚分配俾琉森 1 晚＋羅馬加到 4 晚（亦可視心情由羅馬 Day Trip 去佛羅倫斯）。',
-      options: [
-        { val: 'A', label: '保留佛羅倫斯 2 晚（初稿）' },
-        { val: 'B', label: '刪佛羅倫斯 → 琉森 1 晚 ＋ 羅馬 4 晚' }
+        { val: 'A', label: 'Plan A：順遊琉森 3–4 小時 ＋ 黃金列車入谷' },
+        { val: 'B', label: 'Plan B：跳過琉森直入格林德瓦休息（2h45m）' }
       ]
     }
   ]

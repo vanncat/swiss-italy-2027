@@ -8,7 +8,7 @@
     searchQuery: '',
     selectedDay: 1,
     viewMode: 'single',
-    planChoice: { 1: 'A', 13: 'A' },
+    planChoice: { 1: 'A', 2: 'A', 3: 'A', 8: 'A', 13: 'A' },
     selectedCity: 'grindelwald',
     hotelFilter: 'all',
     hotelCityFilter: 'all',
@@ -18,7 +18,7 @@
     checkedTasks: {},
     customTasks: [],
     dayNotes: {},
-    tuningChoices: { 'opt-day1': 'A', 'opt-ch-days': 'A', 'opt-chur': 'A', 'opt-florence': 'A' },
+    tuningChoices: { 'opt-it-nights': 'A', 'opt-bernina-car': 'A', 'opt-day1-lucerne': 'A' },
     privatePnr: '',
     rates: { CHF: 8.9, EUR: 8.4 },
     theme: ''
@@ -329,7 +329,7 @@
         <div class="section-sub" style="margin-top:2px;">選區貼士：${escHtml(sel.tip)}</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0;">
-        <button class="btn" type="button" data-jump-hotel="${sel.id}">精選酒店</button>
+        <button class="btn" type="button" data-jump-hotel="${sel.id}">精選住宿</button>
         <button class="btn btn-primary" type="button" data-jump-day="${sel.startDay}">睇 Day ${sel.startDay} →</button>
       </div>
     `;
