@@ -8,7 +8,7 @@
     searchQuery: '',
     selectedDay: 1,
     viewMode: 'single',
-    planChoice: { 1: 'A', 2: 'A', 3: 'A', 8: 'A', 13: 'A' },
+    planChoice: { 1: 'A', 2: 'A', 3: 'A', 5: 'A', 6: 'A', 7: 'A', 8: 'A', 13: 'A' },
     selectedCity: 'grindelwald',
     hotelFilter: 'all',
     hotelCityFilter: 'all',
@@ -20,7 +20,7 @@
     dayNotes: {},
     tuningChoices: { 'opt-it-nights': 'A', 'opt-bernina-car': 'A', 'opt-day1-lucerne': 'A' },
     privatePnr: '',
-    rates: { CHF: 8.9, EUR: 8.4 },
+    rates: { CHF: 9.1, EUR: 8.4 },
     theme: ''
   };
 
@@ -372,12 +372,13 @@
     if (badge) badge.textContent = String(count);
   }
 
-  function renderHotelCard(h) {
+  function renderHotelCard(h, priceUnit) {
     const isFav = !!state.favHotels[h.id];
     const isUpgrade = h.kind === 'upgrade' || h.tier.includes('升級') || h.tier.includes('浪漫') || h.tier.includes('質感');
     const isAirbnb = h.kind === 'airbnb';
     const isVerifiedHotel = h.kind === 'hotel';
     const tierClass = isAirbnb ? 'tag-train' : (isVerifiedHotel ? 'tag-food' : (isUpgrade ? 'tag-warn' : 'tag-food'));
+    const unitLabel = h.priceUnit || priceUnit || '/ 總價';
 
     return `
       <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
@@ -399,7 +400,7 @@
             <div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;">
               <div>
                 <span style="font-size:16px;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums;">${escHtml(h.priceText)}</span>
-                <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">/ 3晚連稅費</span>
+                <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">${escHtml(unitLabel)}</span>
                 ${h.priceSub ? `<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escHtml(h.priceSub)}</div>` : ''}
               </div>
               ${h.rating ? `<span style="font-size:12px;font-weight:700;color:var(--text);">${escHtml(h.rating)}</span>` : ''}
@@ -408,8 +409,8 @@
 
           ${(h.breakfast || h.cancel) ? `
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
-              ${h.breakfast ? `<span class="tag ${h.breakfast.includes('不包') ? '' : 'tag-food'}">${escHtml(h.breakfast)}</span>` : ''}
-              ${h.cancel ? `<span class="tag ${h.cancel.includes('免費取消') ? 'tag-warn' : ''}">${escHtml(h.cancel)}</span>` : ''}
+              ${h.breakfast ? `<span class="tag ${h.breakfast.includes('不包') || h.breakfast.includes('無早餐') ? '' : 'tag-food'}">${escHtml(h.breakfast)}</span>` : ''}
+              ${h.cancel ? `<span class="tag ${h.cancel.includes('不可退') ? 'tag-danger' : (h.cancel.includes('免費取消') ? 'tag-warn' : '')}">${escHtml(h.cancel)}</span>` : ''}
             </div>
           ` : ''}
 
@@ -495,7 +496,7 @@
     if (!groups.length) {
       const msg = state.hotelFilter === 'fav'
         ? '未有收藏心水住宿。點一下住宿右上角嘅「☆ 收藏」就可以加入心水清單！'
-        : '呢個篩選條件下未有符合嘅實查住宿（目前已實查格林德瓦 6 間 Airbnb ＋ 4 間酒店）。';
+        : '呢個篩選條件下未有符合嘅實查住宿（目前已實查瑞士 3 城共 25 間住宿：格林德瓦 10｜策馬特 9｜庫爾 6）。';
       container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);padding:32px;">${msg}</div>`;
       return;
     }
@@ -504,6 +505,7 @@
       const priced = g.hotels.filter((h) => typeof h.priceNum === 'number');
       const unpriced = g.hotels.filter((h) => typeof h.priceNum !== 'number');
       const splitUpgrade = priced.length > 0 && unpriced.length > 0;
+      const unit = g.priceUnit || '/ 總價';
 
       return `
         <article class="card" style="display:flex;flex-direction:column;gap:12px;">
@@ -525,17 +527,17 @@
 
           ${splitUpgrade ? `
             <div class="grid-2">
-              ${priced.map(renderHotelCard).join('')}
+              ${priced.map((h) => renderHotelCard(h, unit)).join('')}
             </div>
             <details style="margin-top:4px;">
               <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--text-muted);padding:6px 0;">展開高預算蜜月升級參考（${unpriced.length} 間）</summary>
               <div class="grid-2" style="margin-top:10px;">
-                ${unpriced.map(renderHotelCard).join('')}
+                ${unpriced.map((h) => renderHotelCard(h, unit)).join('')}
               </div>
             </details>
           ` : `
             <div class="grid-2">
-              ${g.hotels.map(renderHotelCard).join('')}
+              ${g.hotels.map((h) => renderHotelCard(h, unit)).join('')}
             </div>
           `}
         </article>
