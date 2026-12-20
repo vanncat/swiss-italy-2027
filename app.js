@@ -8,7 +8,7 @@
     searchQuery: '',
     selectedDay: 1,
     viewMode: 'single',
-    planChoice: { 1: 'A', 2: 'A', 3: 'A', 5: 'A', 6: 'A', 7: 'A', 8: 'A', 13: 'A' },
+    planChoice: { 1: 'A', 2: 'A', 3: 'A', 5: 'A', 6: 'A', 7: 'A', 8: 'A', 9: 'A', 13: 'A' },
     selectedCity: 'grindelwald',
     hotelFilter: 'all',
     hotelCityFilter: 'all',
@@ -136,7 +136,11 @@
   function getFilteredDays() {
     const q = state.searchQuery.trim().toLowerCase();
     return DATA.days.filter((d) => {
-      if (state.regionFilter !== 'all' && d.country !== state.regionFilter) return false;
+      if (state.regionFilter === 'MV') {
+        if (!d.hasMV) return false;
+      } else if (state.regionFilter !== 'all' && d.country !== state.regionFilter) {
+        return false;
+      }
       if (!q) return true;
       const items = d.plans ? [...d.plans.A, ...d.plans.B] : d.items;
       const blob = [d.title, d.city, d.stay, d.alert || '', ...items.map((i) => i.title + ' ' + i.desc + ' ' + i.tags.join(' '))].join(' ').toLowerCase();
@@ -146,7 +150,7 @@
 
   function tagClass(tag) {
     if (tag.includes('預約')) return 'tag tag-warn';
-    if (tag.includes('景觀列車')) return 'tag tag-train';
+    if (tag.includes('景觀列車') || tag.includes('🎬')) return 'tag tag-train';
     if (tag.includes('美食')) return 'tag tag-food';
     if (tag.includes('避坑')) return 'tag tag-danger';
     return 'tag';
@@ -237,8 +241,9 @@
   }
 
   function renderItinerary() {
-    ['all', 'CH', 'IT'].forEach((r) => {
-      document.getElementById('filter-' + r).classList.toggle('btn-primary', state.regionFilter === r);
+    ['all', 'CH', 'IT', 'MV'].forEach((r) => {
+      const btn = document.getElementById('filter-' + r);
+      if (btn) btn.classList.toggle('btn-primary', state.regionFilter === r);
     });
     document.getElementById('view-mode-btn').textContent = state.viewMode === 'single' ? '全部展開' : '單日聚焦';
 
@@ -344,6 +349,29 @@
         <div style="font-size:12.5px;line-height:1.5;">${escHtml(s.highlight)}</div>
       </div>
     `).join('');
+
+    const mvGrid = document.getElementById('jay-chou-grid');
+    if (mvGrid && Array.isArray(DATA.jayChouSpots)) {
+      mvGrid.innerHTML = DATA.jayChouSpots.map((m) => `
+        <div class="sub-card sub-card-clickable" data-jump-day="${m.day}" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+              <strong style="font-size:14.5px;">🇮🇹 ${escHtml(m.city)}</strong>
+              <span class="badge">${escHtml(m.timing)}</span>
+            </div>
+            <div style="font-size:13px;font-weight:700;color:var(--primary);margin:5px 0 4px;">${escHtml(m.songs)}</div>
+            <p class="section-sub" style="margin:0;line-height:1.55;">${escHtml(m.detail)}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:4px;">
+            <a class="map-link" href="${mapsUrl(m.map)}" target="_blank" rel="noopener noreferrer">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              打卡地圖
+            </a>
+            <span style="font-size:12px;font-weight:600;color:var(--primary);">睇 Day ${m.day} 行程 →</span>
+          </div>
+        </div>
+      `).join('');
+    }
 
     document.getElementById('tuning-options').innerHTML = DATA.tuningDecisions.map((opt) => {
       const chosen = state.tuningChoices[opt.id] || 'A';
@@ -721,6 +749,7 @@
     });
 
     document.getElementById('panel-route').addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
       const node = e.target.closest('[data-city-id]');
       if (node) {
         state.selectedCity = node.dataset.cityId;

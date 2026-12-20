@@ -2,17 +2,25 @@
 // 日後修改行程、加餐廳或加酒店資料，直接編輯呢個檔案就得！
 
 window.TRIP_DATA = {
-  lastUpdated: '2026.12.19 · 瑞士全段定案',
+  lastUpdated: '2026.12.19 · 周杰倫MV朝聖線',
   tripStartISO: '2027-03-25T00:45:00+08:00',
 
   stays: [
     { id: 'grindelwald', name: '格林德瓦', en: 'Grindelwald', country: 'CH', nights: 3, dates: '3/25 – 3/28', startDay: 1, x: 155, y: 118, highlight: '黃金列車入谷、少女峰、First 懸崖步道＆冬季雪橇／飛索、布里恩茨湖遊船＆《愛的迫降》碼頭', tip: '揀火車站周邊（Dorfstrasse 主街）最方便去 Coop 同搭 First 纜車，或揀 Terminal 隔離直上少女峰；務必揀「South / Eiger View」' },
     { id: 'zermatt', name: '策馬特', en: 'Zermatt', country: 'CH', nights: 2, dates: '3/28 – 3/30', startDay: 4, x: 245, y: 148, highlight: '馬特洪峰日照金山、Gornergrat、冰川天堂（3/30 上晝可補景，13:37 先出發去庫爾！）', tip: '無車小鎮，大部分酒店提供免費電動車車站接送（提早 email 預約）；想喺房睇日照金山必揀 Matterhorn View' },
     { id: 'chur', name: '庫爾', en: 'Chur', country: 'CH', nights: 1, dates: '3/30 – 3/31', startDay: 6, x: 355, y: 110, highlight: '3/31 朝早 08:17 搭伯連納景觀列車跨國入意大利最佳接駁點、瑞士最古老古城', tip: '過境 1 晚（18:22 到、翌朝 08:17 早車），首選火車站步行 5–8 分鐘內酒店' },
-    { id: 'milan', name: '米蘭', en: 'Milan', country: 'IT', nights: 2, dates: '3/31 – 4/02', startDay: 7, x: 445, y: 135, highlight: '伯連納線入意大利首站；4/01 完整一日行大教堂登頂、迴廊、《最後的晚餐》／購物', tip: '短留 2 晚住 Milano Centrale 西面／南面光猛區最慳搬喼時間，地鐵 4 站到大教堂' },
-    { id: 'venice', name: '威尼斯', en: 'Venice', country: 'IT', nights: 3, dates: '4/02 – 4/05', startDay: 9, x: 555, y: 108, highlight: '聖馬可廣場、貢多拉、4/04 跳島彩色島＋玻璃島（避免費博物館日人潮）', tip: '最大避坑＝避免抬大喼上落多條石橋！首選車站出門「零過橋」或碼頭旁本島酒店' },
-    { id: 'florence', name: '佛羅倫斯', en: 'Florence', country: 'IT', nights: 2, dates: '4/05 – 4/07', startDay: 12, x: 650, y: 142, highlight: '4/05 睇日落食 T 骨牛扒（避星期一休館）；4/06 百花大教堂、烏菲茲／大衛像', tip: '住 Firenze S.M.N. 火車站至百花大教堂之間，拖行李 5 分鐘到，步行去景點均約 10 分鐘內' },
-    { id: 'rome', name: '羅馬', en: 'Rome', country: 'IT', nights: 3, dates: '4/07 – 4/10', startDay: 14, x: 755, y: 162, highlight: '4/07 市中心；4/08 鬥獸場＋古羅馬廣場；4/09 梵蒂岡（避星期三教宗公開接見）', tip: '避開正貼住 Termini 車站邊緣較雜小巷！首選 Via Nazionale / Repubblica / Monti 區或萬神殿一帶' }
+    { id: 'milan', name: '米蘭', en: 'Milan', country: 'IT', nights: 2, dates: '3/31 – 4/02', startDay: 7, x: 445, y: 135, highlight: '伯連納線入意大利首站；4/01 大教堂登頂、🎬《米蘭的小鐵匠》、《最後的晚餐》／購物', tip: '短留 2 晚住 Milano Centrale 西面／南面光猛區最慳搬喼時間，地鐵 4 站到大教堂' },
+    { id: 'venice', name: '威尼斯', en: 'Venice', country: 'IT', nights: 3, dates: '4/02 – 4/05', startDay: 9, x: 555, y: 108, highlight: 'Day 9 可順遊維羅納；聖馬可廣場清晨 🎬《黑色毛衣》《四面楚歌》、貢多拉、4/04 跳島彩色島', tip: '最大避坑＝避免抬大喼上落多條石橋！首選車站出門「零過橋」或碼頭旁本島酒店' },
+    { id: 'florence', name: '佛羅倫斯', en: 'Florence', country: 'IT', nights: 2, dates: '4/05 – 4/07', startDay: 12, x: 650, y: 142, highlight: '4/05 🎬《算什麼男人》老橋下午順光＆米開朗基羅廣場日落；4/06 百花大教堂、烏菲茲／大衛像', tip: '住 Firenze S.M.N. 火車站至百花大教堂之間，拖行李 5 分鐘到，步行去景點均約 10 分鐘內' },
+    { id: 'rome', name: '羅馬', en: 'Rome', country: 'IT', nights: 3, dates: '4/07 – 4/10', startDay: 14, x: 755, y: 162, highlight: '🎬《以父之名》永恆之城：4/07 市中心；4/08 鬥獸場＋古羅馬廣場；4/09 梵蒂岡＋聖天使橋黃昏', tip: '避開正貼住 Termini 車站邊緣較雜小巷！首選 Via Nazionale / Repubblica / Monti 區或萬神殿一帶' }
+  ],
+
+  jayChouSpots: [
+    { city: '米蘭 Milan', timing: 'Day 7 傍晚 / Day 8', songs: '《米蘭的小鐵匠》(2002)', detail: '米蘭大教堂（Duomo）＆大教堂廣場（歌名同背景取景地，去廣場影相＋聽歌感受氛圍最正）', day: 8, map: 'Piazza del Duomo Milan' },
+    { city: '維羅納 Verona', timing: 'Day 9 中途順停 3–4h！', songs: '《算什麼男人》(2014)', detail: '正喺米蘭→威尼斯高鐵正中間！打卡茱麗葉故居陽台＆周董親手解鎖「愛情鎖牆」、佩特拉橋、老城堡紅磚橋', day: 9, map: 'Casa di Giulietta Verona' },
+    { city: '威尼斯 Venice', timing: 'Day 9 – Day 11', songs: '《黑色毛衣》《四面楚歌》《逆鱗》《竊愛》', detail: '聖馬可廣場＆總督宮拱廊（清晨 07:30–08:30 影空鏡＆牽周迅奔跑位）、大運河貢多拉＆手工面具店', day: 10, map: 'Piazza San Marco Venice' },
+    { city: '佛羅倫斯 Florence', timing: 'Day 12 – Day 13', songs: '《算什麼男人》(2014) ＋ IG 同款', detail: '老橋（Ponte Vecchio）＆阿諾河畔（下午先係順光最靚！）、米開朗基羅廣場紅瓦＋百花圓頂日落全景', day: 12, map: 'Ponte Vecchio Florence' },
+    { city: '羅馬 Rome', timing: 'Day 14 – Day 16', songs: '《以父之名》(2003)', detail: '永恆之城《教父》史詩氣場：行古羅馬廣場、鬥獸場、萬神殿石板街巷、聖天使橋黃昏剪影時戴耳機播呢首超正！', day: 14, map: 'Castel Sant Angelo Rome' }
   ],
 
   hotelsByCity: [
@@ -453,61 +461,73 @@ window.TRIP_DATA = {
       }
     },
     {
-      day: 8, date: '4/01', weekday: '四', country: 'IT', city: '米蘭', shortCity: '米蘭完整日',
-      title: '米蘭完整一日：大教堂登頂 ＋《最後的晚餐》／購物或科莫湖',
+      day: 8, date: '4/01', weekday: '四', country: 'IT', hasMV: true, city: '米蘭', shortCity: '米蘭完整日',
+      title: '米蘭完整一日：大教堂登頂 ＋ 🎬《米蘭的小鐵匠》＋《最後的晚餐》',
       stay: '米蘭 Milan（第 2 晚）',
       alert: '如想去《最後的晚餐》（4/01 場次），2027 1–4 月飛已於 2026/12/10 開賣（€25 實名／€35 英文導賞團配額），記得即刻睇！',
       plans: {
         labelA: '🅰️ 主線：大教堂登頂 ＋ 市區藝術購物',
         labelB: '🅱️ 備選：上午大教堂 ＋ 科莫湖半日遊',
         A: [
-          { time: '上午', title: '米蘭大教堂登頂 ＋《最後的晚餐》', desc: '參觀 Duomo Terraces 近距離睇哥德式尖塔雕刻；如有搶到票，安排今日欣賞達文西《最後的晚餐》（Cenacolo Vinciano）。', tags: ['景點', '需提早預約'], map: 'Duomo di Milano' },
+          { time: '上午', title: '米蘭大教堂登頂 ＋ 🎬《米蘭的小鐵匠》＋《最後的晚餐》', desc: '參觀 Duomo Terraces 近距離睇哥德式尖塔雕刻，喺大教堂廣場打卡周杰倫《米蘭的小鐵匠》主題地標；如有搶到票，安排今日欣賞達文西《最後的晚餐》（Cenacolo Vinciano）。', tags: ['景點', '🎬 周董MV', '需提早預約'], map: 'Duomo di Milano' },
           { time: '下午', title: '布雷拉文青區 Brera ＋ 斯福爾扎古堡 ＋ 時尚購物', desc: '漫步 Brera 藝術街區、Castello Sforzesco，或者喺蒙特拿破崙大街／迴廊輕鬆 Shopping、嘆意式下午茶。', tags: ['景點', '美食推薦'], map: 'Brera District Milan' }
         ],
         B: [
-          { time: '上午', title: '米蘭大教堂登頂 Duomo Terraces', desc: '朝早人少最啱上天台影尖塔細節，落返地面飲杯正宗意式咖啡。', tags: ['景點', '需提早預約'], map: 'Duomo di Milano' },
+          { time: '上午', title: '米蘭大教堂登頂 ＋ 🎬《米蘭的小鐵匠》廣場打卡', desc: '朝早人少最啱上天台影尖塔細節，落返大教堂廣場影相飲杯正宗意式咖啡。', tags: ['景點', '🎬 周董MV', '需提早預約'], map: 'Duomo di Milano' },
           { time: '下午', title: '科莫湖 Lake Como 輕鬆半日遊（火車 40 分鐘）', desc: '對購物興趣一般可由米蘭搭火車輕鬆去 Como 湖畔散步坐船，傍晚返米蘭食晚餐！', tags: ['景點', '拍照點'], map: 'Lake Como Italy' }
         ]
       }
     },
     {
-      day: 9, date: '4/02', weekday: '五', country: 'IT', city: '米蘭 → 威尼斯', shortCity: '去威尼斯',
-      title: '米蘭 → 高鐵去威尼斯（水都日落）',
+      day: 9, date: '4/02', weekday: '五', country: 'IT', hasMV: true, city: '米蘭 →（維羅納）→ 威尼斯', shortCity: '維羅納→威尼斯',
+      title: '米蘭 →（可選順停維羅納 🎬《算什麼男人》）→ 威尼斯',
       stay: '威尼斯本島 Venice（第 1 晚｜共 3 晚，首選「零過橋」酒店）',
-      items: [
-        { time: '上午', title: '悠閒早餐 → 高鐵直達威尼斯（2h27m）', desc: '由 Milano Centrale 搭 Frecciarossa / Italo 直達 Venezia Santa Lucia（⚠️ 高鐵早鳥票綁班次，提早 20–30 分鐘到站），一出車站就見到威尼斯大運河！', tags: ['交通', '避坑貼士'], map: 'Venezia Santa Lucia' },
-        { time: '傍晚', title: '入住本島酒店 ＋ 里阿爾托橋日落 ＋ 墨魚麵', desc: '放低行李輕鬆行 Rialto Bridge 睇日落，晚上喺運河旁食墨魚麵與海鮮晚餐。', tags: ['拍照點', '美食推薦'], map: 'Rialto Bridge Venice' }
-      ]
+      alert: 'Verona Porta Nuova 正正喺米蘭去威尼斯高鐵線正中間（1h13m＋1h12m），完全唔行回頭路！如揀 Plan B 順停維羅納，記得高鐵早鳥票分開買兩段並預留緩衝時間。',
+      plans: {
+        labelA: '🅰️ Plan A：輕鬆直達威尼斯（2h27m）',
+        labelB: '🅱️ Plan B：🎬 順遊維羅納 Verona 3–4h（《算什麼男人》）',
+        A: [
+          { time: '上午', title: '悠閒早餐 → 高鐵直達威尼斯（2h27m）', desc: '由 Milano Centrale 搭 Frecciarossa / Italo 直達 Venezia Santa Lucia（⚠️ 高鐵早鳥票綁班次，提早 20–30 分鐘到站），一出車站就見到威尼斯大運河！', tags: ['交通', '避坑貼士'], map: 'Venezia Santa Lucia' },
+          { time: '傍晚', title: '入住本島酒店 ＋ 里阿爾托橋日落 ＋ 墨魚麵', desc: '放低行李輕鬆行 Rialto Bridge 睇日落，晚上喺運河旁食墨魚麵與海鮮晚餐。', tags: ['拍照點', '美食推薦'], map: 'Rialto Bridge Venice' }
+        ],
+        B: [
+          { time: '09:00 → 10:15', title: '高鐵抵維羅納 Verona Porta Nuova ＋ 寄存行李', desc: '米蘭出發僅 1h13m 抵維羅納，喺火車站（KiPoint／Bounce）寄存大喼輕裝出發！', tags: ['交通'], map: 'Verona Porta Nuova Station' },
+          { time: '10:30 – 14:15', title: '🎬《算什麼男人》維羅納 3–4 小時浪漫精華線', desc: '1. 維羅納圓形競技場（Arena di Verona）＆百草廣場；2. 茱麗葉故居（Casa di Giulietta）打卡陽台＆周董親手解鎖「愛情鎖牆」；3. 佩特拉橋（Ponte Pietra）／老城堡紅磚橋（Ponte Scaligero）影河畔古城靚相！', tags: ['🎬 周董MV', '景點', '拍照點'], map: 'Casa di Giulietta Verona' },
+          { time: '14:30 – 16:00', title: '拎喼搭高鐵直達威尼斯（1h12m）', desc: '由維羅納搭高鐵約 16:00 照樣輕鬆抵達 Venezia Santa Lucia！', tags: ['交通'], map: 'Venezia Santa Lucia' },
+          { time: '傍晚', title: '入住威尼斯本島 ＋ 里阿爾托橋日落 ＋ 墨魚麵', desc: '放低行李行 Rialto Bridge 睇日落，晚上喺運河旁食墨魚麵與海鮮晚餐。', tags: ['拍照點', '美食推薦'], map: 'Rialto Bridge Venice' }
+        ]
+      }
     },
     {
-      day: 10, date: '4/03', weekday: '六', country: 'IT', city: '威尼斯', shortCity: '威尼斯本島',
-      title: '威尼斯本島經典 ＋ 貢多拉',
+      day: 10, date: '4/03', weekday: '六', country: 'IT', hasMV: true, city: '威尼斯', shortCity: '威尼斯＋MV朝聖',
+      title: '威尼斯本島經典 ＋ 🎬 周杰倫 4 首 MV 朝聖 ＋ 貢多拉',
       stay: '威尼斯本島 Venice（第 2 晚）',
       items: [
-        { time: '上午', title: '聖馬可廣場 ＋ 大教堂 ＋ 總督宮 ＋ 歎息橋', desc: '聖馬可大教堂記得提早網上預約免排長龍，連遊總督宮（Doge\'s Palace）與歎息橋。', tags: ['景點', '需提早預約'], map: 'Piazza San Marco Venice' },
-        { time: '下午', title: '經典貢多拉 ＋ 沉船書店 ＋ 弗洛里安咖啡館', desc: '搭 Gondola 穿梭小運河（公價約 €90/船 30 分鐘，黃昏前光線最靚）、去 Libreria Acqua Alta 打卡、喺百年 Caffè Florian 嘆下午茶。', tags: ['景點', '拍照點'], map: 'Libreria Acqua Alta Venice' },
+        { time: '07:30 – 08:30', title: '清晨秘技：🎬《黑色毛衣》《四面楚歌》空無一人聖馬可廣場', desc: '住本島先做到！趁旅行團未殺到，早少少去聖馬可廣場影《黑色毛衣》MV 開頭空鏡＆總督宮拱廊，以及《四面楚歌》周董牽住周迅奔跑嘅聖馬可大教堂正面機位！', tags: ['🎬 周董MV', '拍照點'], map: 'Piazza San Marco Venice' },
+        { time: '上午', title: '聖馬可大教堂 ＋ 總督宮 ＋ 歎息橋 ＋ 🎬《竊愛》面具店', desc: '聖馬可大教堂提早網上預約免排長龍，連遊總督宮與歎息橋，順路逛周邊手工面具店感受《竊愛》嘉年華氛圍。', tags: ['景點', '🎬 周董MV', '需提早預約'], map: 'Doges Palace Venice' },
+        { time: '下午', title: '經典貢多拉 ＋ 沉船書店 ＋ 弗洛里安咖啡館', desc: '搭 Gondola 穿梭小運河（公價約 €90/船 30 分鐘，黃昏前光線最靚，體驗《四面楚歌》《竊愛》水都穿梭感）、去 Libreria Acqua Alta 打卡、喺百年 Caffè Florian 嘆下午茶。', tags: ['🎬 周董MV', '景點', '拍照點'], map: 'Libreria Acqua Alta Venice' },
         { time: '晚上', title: '聖馬可現場演奏 / Cannaregio Cicchetti 小食吧', desc: '夜晚水都人潮散去最浪漫，去 Cannaregio 區搵當地人氣 Cicchetti 配 Spritz！', tags: ['美食推薦'], map: 'Cannaregio Venice' }
       ]
     },
     {
-      day: 11, date: '4/04', weekday: '日', country: 'IT', city: '威尼斯', shortCity: '彩色島跳島',
+      day: 11, date: '4/04', weekday: '日', country: 'IT', hasMV: true, city: '威尼斯', shortCity: '彩色島跳島',
       title: '威尼斯跳島：玻璃島 ＋ 彩色島',
       stay: '威尼斯本島 Venice（第 3 晚）',
       alert: '今日係意大利 4 月免費博物館日，羅馬/佛羅倫斯逼爆，安排喺威尼斯跳島完美避坑！',
       items: [
         { time: '上午', title: '玻璃島 Murano → 彩色島 Burano', desc: '搭水上巴士先去 Murano 睇吹玻璃工藝，再轉船去七彩繽紛嘅 Burano 狂影二人合照，喺島上食海鮮燴飯午餐！', tags: ['景點', '拍照點', '美食推薦'], map: 'Burano Island Venice' },
-        { time: '下午', title: 'Dorsoduro 文藝區 ＋ 學院橋日落', desc: '返本島行相對寧靜嘅 Dorsoduro 區，黃昏企喺 Ponte dell\'Accademia 影大運河同安康聖母聖殿經典明信片視角。', tags: ['拍照點'], map: 'Ponte dell Accademia Venice' }
+        { time: '下午', title: 'Dorsoduro 文藝區 ＋ 學院橋大運河日落', desc: '返本島行相對寧靜嘅 Dorsoduro 區，黃昏企喺 Ponte dell\'Accademia 影大運河經典明信片視角（亦係威尼斯多首 MV 經典遠景感位置）。', tags: ['拍照點', '🎬 周董MV'], map: 'Ponte dell Accademia Venice' }
       ]
     },
     {
-      day: 12, date: '4/05', weekday: '一', country: 'IT', city: '佛羅倫斯', shortCity: '佛羅倫斯',
-      title: '威尼斯 → 佛羅倫斯（文藝復興古城＋日落）',
+      day: 12, date: '4/05', weekday: '一', country: 'IT', hasMV: true, city: '佛羅倫斯', shortCity: '佛羅倫斯＋老橋',
+      title: '威尼斯 → 佛羅倫斯（文藝復興古城 ＋ 🎬《算什麼男人》老橋＆日落）',
       stay: '佛羅倫斯 Florence（第 1 晚｜共 2 晚）',
-      alert: '今日星期一烏菲茲／學院美術館休館，安排行戶外古城睇日落，聽日（4/06）先入館！',
+      alert: '今日星期一烏菲茲／學院美術館休館，安排行戶外古城睇日落（老橋下午先係順光最靚！），聽日（4/06）先入館！',
       items: [
-        { time: '上午', title: '威尼斯清晨散步 → 高鐵去佛羅倫斯（2h15m）', desc: '享受威尼斯最後一個無遊客早晨，約 10:30–11:30 搭高鐵直達 Firenze S.M.N.。', tags: ['交通'], map: 'Firenze Santa Maria Novella' },
-        { time: '下午', title: '領主廣場 ＋ 老橋 ＋ 百花大教堂外觀 ＋ 牛肚包', desc: '放低行李後漫步 Piazza della Signoria、Ponte Vecchio、百花大教堂外觀，試地道牛肚包 Lampredotto 同 Gelato。', tags: ['景點', '美食推薦'], map: 'Ponte Vecchio Florence' },
-        { time: '黃昏', title: '米開朗基羅廣場橘紅日落全景', desc: '上 Piazzale Michelangelo 俯瞰整個佛羅倫斯紅屋頂與百花圓頂日落，必睇！', tags: ['拍照點'], map: 'Piazzale Michelangelo' },
+        { time: '上午', title: '威尼斯清晨散步 → 高鐵去佛羅倫斯（2h15m）', desc: '享受威尼斯最後一個無遊客早晨（如 Day 10 唔夠早，今朝可補影《黑色毛衣》清晨聖馬可廣場！），約 10:30–11:30 搭高鐵直達 Firenze S.M.N.。', tags: ['交通', '🎬 周董MV'], map: 'Firenze Santa Maria Novella' },
+        { time: '下午', title: '領主廣場 ＋ 百花外觀 ＋ 🎬《算什麼男人》老橋＆阿諾河畔', desc: '放低行李行領主廣場、百花大教堂外觀，再到老橋（Ponte Vecchio）＆阿諾河畔打卡《算什麼男人》MV 對嘴場景＆周董 2019 IG 同款機位（⚠️ 老橋下午順光最靚，朝早背光難影！），順路食牛肚包或 Gelato。', tags: ['🎬 周董MV', '拍照點', '美食推薦'], map: 'Ponte Vecchio Florence' },
+        { time: '黃昏', title: '米開朗基羅廣場橘紅日落 ＋ 🎬《算什麼男人》同款全景', desc: '上 Piazzale Michelangelo 俯瞰橘紅色日落，收錄 MV 同款「紅瓦屋頂＋聖母百花大教堂圓頂」全景！', tags: ['🎬 周董MV', '拍照點'], map: 'Piazzale Michelangelo' },
         { time: '晚上', title: '佛羅倫斯 T 骨大牛扒（Bistecca alla Fiorentina）', desc: '二人共享炭燒 T 骨大牛扒配 Chianti 紅酒，建議提前訂枱！', tags: ['美食推薦', '需提早預約'], map: 'Florence Historic Centre' }
       ]
     },
@@ -524,40 +544,40 @@ window.TRIP_DATA = {
           { time: '下午', title: '烏菲茲美術館 ＋ 百年藥妝 SMN', desc: '欣賞波提切利《維納斯的誕生》等名畫，之後行皮革市集同逛 Santa Maria Novella 百年藥妝店買香氛手信。', tags: ['景點', '需提早預約'], map: 'Uffizi Gallery Florence' }
         ],
         B: [
-          { time: '上午', title: '比薩斜塔半日遊（火車 1 小時）', desc: '如果對美術館興趣一般，可搭區間火車輕鬆去 Pisa 奇蹟廣場打卡，或參加托斯卡納 Siena / 酒莊一日團。', tags: ['景點'], map: 'Leaning Tower of Pisa' },
+          { time: '上午', title: '比薩斜塔半日遊（火車 1 小時）', desc: '如果對美術館興趣一般，可搭區間火車輕鬆去 Pisa 奇蹟廣場打卡，或報一個托斯卡納酒莊一日團。', tags: ['景點'], map: 'Leaning Tower of Pisa' },
           { time: '下午', title: '返佛羅倫斯逛中央市場 ＋ SMN 藥妝店', desc: '悠閒行街買皮具與香氛手信，再食多次地道 Gelato！', tags: ['美食推薦'], map: 'Officina Profumo-Farmaceutica di Santa Maria Novella' }
         ]
       }
     },
     {
-      day: 14, date: '4/07', weekday: '三', country: 'IT', city: '羅馬', shortCity: '羅馬市中心',
-      title: '佛羅倫斯 → 羅馬（經典市中心漫步）',
+      day: 14, date: '4/07', weekday: '三', country: 'IT', hasMV: true, city: '羅馬', shortCity: '羅馬市中心',
+      title: '佛羅倫斯 → 羅馬（經典市中心漫步 ＋ 🎬《以父之名》氛圍）',
       stay: '羅馬 Rome（第 1 晚｜共 3 晚）',
       alert: '今日星期三係梵蒂岡教宗公開接見（聖伯多祿大殿早上不開），安排今日先逛羅馬市中心，4/09（五）去梵蒂岡！',
       items: [
         { time: '上午', title: '早班高鐵直達羅馬（1h35m）', desc: '由 Firenze S.M.N. 搭早車約 10:50 到達 Roma Termini，酒店寄放行李。', tags: ['交通'], map: 'Roma Termini' },
-        { time: '下午', title: '羅馬經典步行精華線', desc: '西班牙階梯（Spanish Steps）→ 特萊維噴泉許願池（Trevi Fountain）→ 萬神殿（Pantheon，記得提前上網買票）→ 納沃納廣場（Piazza Navona）。', tags: ['景點', '需提早預約'], map: 'Pantheon Rome' },
+        { time: '下午', title: '羅馬經典步行精華線 ＋ 🎬《以父之名》石板街巷', desc: '戴耳機播《以父之名》穿梭古石板街巷超有《教父》電影感！西班牙階梯 → 特萊維噴泉許願池 → 萬神殿（記得提前上網買票）→ 納沃納廣場。', tags: ['🎬 周董MV', '景點', '需提早預約'], map: 'Pantheon Rome' },
         { time: '晚上', title: '正宗羅馬意粉 ＋ 夜遊許願池', desc: '品嚐 Carbonara、Cacio e Pepe，飯後夜遊打咗燈嘅特萊維噴泉同威尼斯廣場。', tags: ['美食推薦', '拍照點'], map: 'Trevi Fountain Rome' }
       ]
     },
     {
-      day: 15, date: '4/08', weekday: '四', country: 'IT', city: '羅馬', shortCity: '鬥獸場古蹟',
+      day: 15, date: '4/08', weekday: '四', country: 'IT', hasMV: true, city: '羅馬', shortCity: '鬥獸場古蹟',
       title: '羅馬古蹟日：鬥獸場 ＋ 古羅馬廣場 ＋ Trastevere',
       stay: '羅馬 Rome（第 2 晚）',
       items: [
-        { time: '上午', title: '羅馬鬥獸場 ＋ 古羅馬廣場 ＋ 帕拉蒂尼山', desc: '建議預約 09:00 場次（嚴格提前 30 日即 2027/3/9 準時搶飛！可搶 Arena 競技場地板票），護照英文名必須一致。', tags: ['景點', '需提早預約'], map: 'Colosseum Rome' },
+        { time: '上午', title: '羅馬鬥獸場 ＋ 古羅馬廣場 ＋ 帕拉蒂尼山（🎬《以父之名》史詩氣場）', desc: '建議預約 09:00 場次（嚴格提前 30 日即 2027/3/9 準時搶飛！可搶 Arena 競技場地板票），護照英文名必須一致；置身 MV 永恆之城古蹟氣場！', tags: ['🎬 周董MV', '景點', '需提早預約'], map: 'Colosseum Rome' },
         { time: '下午', title: '威尼斯廣場 ＋ 卡比托利歐廣場 ＋ 真理之口', desc: '感受古羅馬帝國氣勢，順路去真理之口（Bocca della Verità）打卡。', tags: ['景點'], map: 'Piazza Venezia Rome' },
         { time: '傍晚／晚上', title: 'Trastevere 文青美食區晚餐', desc: '過河漫步特拉斯提弗列石板街，搵人氣小館 Da Enzo al 29 或 Tonnarello 食地道羅馬菜！', tags: ['美食推薦'], map: 'Da Enzo al 29 Rome' }
       ]
     },
     {
-      day: 16, date: '4/09', weekday: '五', country: 'IT', city: '羅馬', shortCity: '梵蒂岡掃貨',
-      title: '梵蒂岡深度遊 ＋ 最後購物',
+      day: 16, date: '4/09', weekday: '五', country: 'IT', hasMV: true, city: '羅馬', shortCity: '梵蒂岡＋古橋',
+      title: '梵蒂岡深度遊 ＋ 聖天使堡黃昏 ＋ 最後購物',
       stay: '羅馬 Rome（第 3 晚）',
       alert: '梵蒂岡 2027/01/01 起加價至 €27（€22＋€5 網上費）並全面強制實名制，記得 2027 年 2 月初搶票！',
       items: [
         { time: '上午', title: '梵蒂岡博物館 → 西斯汀禮拜堂 → 聖伯多祿大殿', desc: '提前 60 日搶門票！睇拉斐爾房間、地圖廊、《創世紀》壁畫，仲可以登頂聖伯多祿大殿俯瞰鎖匙孔形廣場全景！', tags: ['景點', '需提早預約'], map: 'Vatican Museums' },
-        { time: '下午', title: '聖天使堡影相 ＋ Via del Corso 最後掃貨退稅', desc: '散步去聖天使橋影相，返西班牙廣場 / Via del Corso 一帶最後購物並拎齊退稅單。', tags: ['拍照點'], map: 'Castel Sant Angelo Rome' },
+        { time: '下午', title: '聖天使堡＆聖天使橋黃昏剪影（🎬《以父之名》）＋ 最後掃貨退稅', desc: '散步去聖天使橋影黃昏古橋剪影（極具《以父之名》復古電影感！），之後返 Via del Corso / 西班牙廣場最後掃貨拎齊退稅單。', tags: ['🎬 周董MV', '拍照點'], map: 'Castel Sant Angelo Rome' },
         { time: '晚上', title: '羅馬浪漫 Farewell Dinner', desc: '慶祝 17 日瑞士＋意大利二人之旅完美落幕！', tags: ['美食推薦'], map: 'Piazza di Spagna Rome' }
       ]
     },
